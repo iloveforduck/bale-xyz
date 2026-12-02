@@ -56,11 +56,11 @@ def _count_tests() -> int:
 
 def main() -> int:
     sys.path.insert(0, str(ROOT / "src"))
-    import balexyz
     import balexyz.dynamic as dynamic
     from balexyz import Client
 
-    pages = sorted(DOCS.glob("*.html"))
+    # English pages live at the docs root; Persian pages live in docs/fa/.
+    pages = sorted(DOCS.glob("*.html")) + sorted(DOCS.glob("fa/*.html"))
     if not pages:
         print("no pages found — run scripts/build_docs.py first")
         return 1
@@ -91,29 +91,39 @@ def main() -> int:
 
     print(f"actual: {services} services, {methods} RPCs, {meet} Meet methods, {public} public Client members")
 
-    index_html = (DOCS / "index.html").read_text(encoding="utf-8")
-    if f"<b>{methods}</b>" not in index_html:
-        fail(f"index.html hero does not show {methods} RPCs")
-    if f"<b>{services}</b>" not in index_html:
-        fail(f"index.html hero does not show {services} services")
+    for index_path in (DOCS / "index.html", DOCS / "fa" / "index.html"):
+        index_html = index_path.read_text(encoding="utf-8")
+        label = index_path.relative_to(DOCS).as_posix()
+        if f"<b>{methods}</b>" not in index_html:
+            fail(f"{label} hero does not show {methods} RPCs")
+        if f"<b>{services}</b>" not in index_html:
+            fail(f"{label} hero does not show {services} services")
 
     # ---- 3. test count ----------------------------------------------
     # Count the tests that actually run, including parametrised cases.
     tests = _count_tests()
     print(f"tests collected: {tests}")
-    if f"<b>{tests}</b>" not in index_html:
-        fail(f"index.html hero shows a stale test count (expected {tests})")
+    for index_path in (DOCS / "index.html", DOCS / "fa" / "index.html"):
+        if f"<b>{tests}</b>" not in index_path.read_text(encoding="utf-8"):
+            label = index_path.relative_to(DOCS).as_posix()
+            fail(f"{label} hero shows a stale test count (expected {tests})")
     for page in pages:
         html = page.read_text(encoding="utf-8")
-        for match in re.findall(r"# (\d+) tests\b", html):
+        # English says "# 73 tests", Persian says "# 73 تست".
+        for match in re.findall(r"#\s*(\d+)\s*(?:tests?|تست)", html):
             if int(match) != tests:
                 fail(f"{page.name}: claims {match} tests, actually {tests}")
 
     # ---- 4. links and anchors ---------------------------------------
-    anchors: dict[str, set[str]] = {}
-    for page in pages:
-        html = page.read_text(encoding="utf-8")
-        anchors[page.name] = set(re.findall(r'id="([^"]+)"', html))
+    # Keys are paths relative to docs/, so "index.html" and "fa/index.html"
+    # stay distinct even though both have the same basename.
+    def rel(path: Path) -> str:
+        return path.resolve().relative_to(DOCS).as_posix()
+
+    anchors: dict[str, set[str]] = {
+        rel(page): set(re.findall(r'id="([^"]+)"', page.read_text(encoding="utf-8")))
+        for page in pages
+    }
 
     for page in pages:
         html = page.read_text(encoding="utf-8")
@@ -121,21 +131,27 @@ def main() -> int:
             if href.startswith(("http://", "https://", "mailto:", "data:")):
                 continue
             if href.startswith("#"):
-                target, frag = page.name, href[1:]
+                target_path, frag = page, href[1:]
             else:
                 target, _, frag = href.partition("#")
                 if not target:
                     continue
-            if not (DOCS / target).exists():
-                fail(f"{page.name}: broken link to {href}")
+                # Links are relative to the *page*, so "index.html" in a
+                # Persian page resolves to docs/fa/index.html, while
+                # "../index.html" points back to the English one.
+                target_path = page.parent / target
+            if not target_path.exists():
+                fail(f"{rel(page)}: broken link to {href}")
                 continue
-            if frag and frag not in anchors.get(target, set()):
-                fail(f"{page.name}: link {href} → missing anchor #{frag}")
+            if frag and frag not in anchors.get(rel(target_path), set()):
+                fail(f"{rel(page)}: link {href} → missing anchor #{frag}")
 
     # ---- 5. assets ---------------------------------------------------
-    for asset in ("style.css", "app.js", "search-index.json"):
-        if not (DOCS / "assets" / asset).exists():
-            fail(f"missing asset: assets/{asset}")
+    # Every locale serves its own copy, so document-relative asset URLs work.
+    for folder in (DOCS / "assets", DOCS / "fa" / "assets"):
+        for asset in ("style.css", "app.js", "search-index.json"):
+            if not (folder / asset).exists():
+                fail(f"missing asset: {folder.relative_to(DOCS).as_posix()}/{asset}")
 
     # ---- 6. no leftover placeholders --------------------------------
     for page in pages:

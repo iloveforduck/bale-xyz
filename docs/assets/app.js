@@ -74,19 +74,23 @@
 
   /* ---------------- copy buttons ---------------- */
   function initCopyButtons() {
+    var rtl = document.documentElement.getAttribute("dir") === "rtl";
+    var copyLabel = rtl ? "کپی" : "Copy";
+    var doneLabel = rtl ? "کپی شد" : "Copied";
+
     document.querySelectorAll("pre").forEach(function (pre) {
       var btn = document.createElement("button");
       btn.className = "copy-btn";
       btn.type = "button";
-      btn.textContent = "Copy";
+      btn.textContent = copyLabel;
       btn.addEventListener("click", function () {
         var code = pre.querySelector("code");
         var text = (code ? code.textContent : pre.textContent) || "";
         var done = function () {
-          btn.textContent = "Copied";
+          btn.textContent = doneLabel;
           btn.classList.add("done");
           setTimeout(function () {
-            btn.textContent = "Copy";
+            btn.textContent = copyLabel;
             btn.classList.remove("done");
           }, 1600);
         };
@@ -147,9 +151,13 @@
   var inputEl = null;
   var cursor = -1;
 
+  /* The search index lives next to the page's own folder, so the Persian
+     pages read the Persian index and the English pages the English one. */
+  var INDEX_URL = "assets/search-index.json";
+
   function loadIndex() {
     if (INDEX) return Promise.resolve(INDEX);
-    return fetch("assets/search-index.json", { cache: "no-store" })
+    return fetch(INDEX_URL, { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (data) { INDEX = data; return data; })
       .catch(function () { INDEX = []; return INDEX; });
@@ -163,7 +171,7 @@
   function renderResults(items, query) {
     if (!resultsEl) return;
     if (!items.length) {
-      resultsEl.innerHTML = '<div class="empty">No results for “' + escapeHtml(query) + '”</div>';
+      resultsEl.innerHTML = '<div class="empty">' + noResultsText(query) + "</div>";
     } else {
       resultsEl.innerHTML = items
         .slice(0, 12)
@@ -177,6 +185,13 @@
     }
     resultsEl.classList.add("open");
     cursor = -1;
+  }
+
+  function noResultsText(query) {
+    var rtl = document.documentElement.getAttribute("dir") === "rtl";
+    var msg = rtl ? "نتیجه‌ای برای “" : "No results for “";
+    var tail = rtl ? "” پیدا نشد" : "”";
+    return escapeHtml(msg) + escapeHtml(query) + escapeHtml(tail);
   }
 
   function highlight(text, query) {

@@ -6,7 +6,7 @@ Thanks for taking the time. This document is short on purpose — the
 ## Setup
 
 ```bash
-git clone https://github.com/iliasync/bale-xyz.git
+git clone https://github.com/iloveforduck/bale-xyz.git
 cd bale-xyz
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate

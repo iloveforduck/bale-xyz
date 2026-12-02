@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گفتگوها، گروه‌ها و کاربران · bale xyz</title>
+<meta name="description" content="دیالوگ‌ها، تاریخچه، آبجکت‌های گفتگو و کاربر، ساخت گروه و عضویت.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="گفتگوها، گروه‌ها و کاربران · bale xyz">
+<meta property="og:description" content="دیالوگ‌ها، تاریخچه، آبجکت‌های گفتگو و کاربر، ساخت گروه و عضویت.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="alternate" hreflang="en" href="../chats.html">
+<link rel="alternate" hreflang="fa" href="chats.html">
+<link rel="alternate" hreflang="x-default" href="../chats.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3Eb%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-menu-toggle aria-label="نمایش فهرست">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="logo" href="index.html">
+    <span class="logo-mark">b</span>
+    bale xyz <small>docs</small>
+  </a>
+  <div class="topbar-spacer"></div>
+  <div class="lang-switch" role="group" aria-label="زبان">
+<a href="../chats.html">English</a>
+<a class="active" href="chats.html" aria-current="true">فارسی</a>
+  </div>
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" placeholder="جستجو در مستندات…  /" data-search-input autocomplete="off" spellcheck="false" aria-label="جستجو در مستندات">
+    <div class="search-results" data-search-results role="listbox"></div>
+  </div>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+  <a class="icon-btn" href="https://github.com/iloveforduck/bale-xyz" aria-label="GitHub repository" title="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+  </a>
+</header>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<nav class="nav">
+<div class="nav-group">
+<div class="nav-title">شروع</div>
+<a href="index.html">نمای کلی</a>
+<a href="install.html">نصب</a>
+<a href="quickstart.html">شروع سریع</a>
+<a href="auth.html">احراز هویت</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">راهنماها</div>
+<a href="messaging.html">پیام‌ها و رسانه</a>
+<a href="chats.html" class="active">گفتگوها، گروه‌ها، کاربران</a>
+<a href="conferences.html">کنفرانس و میت</a>
+<a href="bots.html">ربات API</a>
+<a href="events.html">رویدادها و دیسپچر</a>
+<a href="fsm.html">ماشین حالت و FSM</a>
+<a href="raw-rpc.html">دسترسی خام به RPC</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">مرجع</div>
+<a href="api-client.html">مرجع کلاس Client</a>
+<a href="api-types.html">تایپ‌ها و مدل‌ها</a>
+<a href="api-protocol.html">ایندکس پروتکل</a>
+<a href="enums.html">انوم‌ها و خطاها</a>
+<a href="cli.html">خط فرمان</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">زیر هود</div>
+<a href="protocol.html">پروتکل روی شبکه</a>
+<a href="har-verification.html">راستی‌آزمایی HAR</a>
+<a href="limitations.html">محدودیت‌ها</a>
+<a href="contributing.html">مشارکت در توسعه</a>
+</div>
+</nav>
+</aside>
+<main>
+<div class="content">
+
+<aside class="toc" aria-label="در این صفحه">
+<div class="toc-title">در این صفحه</div>
+</aside>
+
+<h1>گفتگوها، گروه‌ها و کاربران</h1>
+<p class="lead">
+  فهرست گفتگوها، خواندن تاریخچه، و آن چند RPC مدیریت گروه که wrapper راحتی
+  دارند. بقیه فقط یک <a href="raw-rpc.html">فراخوانی خام</a> فاصله دارند.
+</p>
+
+<h2 id="dialogs">گفتگوها</h2>
+
+<pre><code>page = await client.get_dialogs(limit=100)
+
+for dialog in page.get("dialogs", []):
+    print(dialog["peer"], dialog.get("title"))</code></pre>
+
+<p>هر ورودی شامل peer، آخرین پیام، شمارنده‌های خوانده‌نشده و وضعیت سنجاق است.</p>
+
+<h2 id="chat-object">یک گفتگو</h2>
+
+<pre><code>chat = await client.get_chat("987654321|2")
+
+chat.title
+chat.is_private / chat.is_group / chat.is_channel
+chat.full_name
+chat.mention()                # "@..." for usernames
+await chat.send("hello")
+await chat.send_action("typing")
+await chat.load_history(limit=50)
+await chat.leave()</code></pre>
+
+<div class="api">
+  <div class="api-head"><span class="kw">async</span> <span class="name">get_chat</span>(chat_id) → dict</div>
+  <div class="api-body"><p>هر شکل peer را به یک رکورد گفتگو تبدیل می‌کند. پاسخ رمزگشایی‌شدهٔ <code>bale.groups</code> / <code>bale.users</code> را به‌صورت dict برمی‌گرداند.</p></div>
+</div>
+
+<h2 id="history">تاریخچه</h2>
+
+<pre><code>page = await client.get_history("987654321|2", limit=50)
+
+for msg in page.get("messages", []):
+    print(msg.get("id"), msg.get("text", "")[:60])
+
+# older pages: pass the smallest id you already have
+older = await client.get_history("987654321|2", limit=50, before=minimum_id)</code></pre>
+
+<div class="note">
+  <strong>کلیدها snake_case هستند.</strong>
+  <p>
+    هر dict برگشتی از <code>get_history</code>، <code>get_chat</code> و
+    همتایانش در هر سطح تودرتو به snake_case نرمال می‌شود. این عمدی است: AST
+    بازیابی‌شدهٔ پروتکل از camelCase استفاده می‌کند و ترکیب این دو نگارش در
+    نسخه‌های اولیه بی‌سروصدا تولید لینک را خراب می‌کرد.
+  </p>
+</div>
+
+<h2 id="groups">گروه‌ها</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>متد</th><th>چه می‌کند</th></tr></thead>
+<tbody>
+<tr><td><code>create_group(title, members=())</code></td><td>یک گروه می‌سازد، با امکان افزودن اعضای اولیه</td></tr>
+<tr><td><code>get_group_info(chat_id)</code></td><td>رکورد کامل گروه: اعضا، دسترسی‌ها، لینک دعوت</td></tr>
+<tr><td><code>add_group_member(chat_id, user)</code></td><td>یک عضو اضافه می‌کند</td></tr>
+<tr><td><code>remove_group_member(chat_id, user)</code></td><td>یک عضو را حذف می‌کند</td></tr>
+</tbody>
+</table>
+</div>
+
+<pre><code>group = await client.create_group("Deploy alerts", members=["111|1", "222|1"])
+info = await client.get_group_info("987654321|2")
+await client.add_group_member("987654321|2", "333|1")
+await client.remove_group_member("987654321|2", "333|1")</code></pre>
+
+<p>
+  سرویس کامل <code>bale.groups.v1.Groups</code> <strong>۵۰</strong> متد دارد
+  (ویرایش عنوان، لینک دعوت، دسترسی‌ها، مسدودسازی، حقوق مدیر و…). فهرستشان با:
+</p>
+
+<pre><code>bale-xyz methods -s bale.groups.v1.Groups</code></pre>
+
+<h2 id="users">کاربران</h2>
+
+<pre><code>me = await client.get_me()
+
+found = await client.search_users("sara", limit=10)
+for user in found.get("users", []):
+    print(user["id"], user.get("firstName") or user.get("first_name"))</code></pre>
+
+<p>شیء <code>User</code> موارد <code>full_name</code>، <code>mention()</code>، <code>phone</code>، <code>is_self</code> و کنش‌های <code>send_message</code>، <code>block</code>، <code>unblock</code> را در اختیار می‌گذارد.</p>
+
+<h2 id="search">جستجو</h2>
+
+<pre><code>await client.search_messages("987654321|2", "invoice", limit=20)
+await client.search_users("+98912", limit=5)
+await client.resolve_username("@bale_team")</code></pre>
+
+<h2 id="self">حساب خودتان</h2>
+
+<pre><code>client.user_id      # int
+client.me           # dict from GetMe
+client.is_user      # True for sessions
+client.is_bot       # True for bot tokens
+await client.send_message("me", "saved message")</code></pre>
+
+<div class="pager"><a class="prev" href="messaging.html"><span>قبلی</span><small>پیام‌ها و رسانه</small></a><a class="next" href="conferences.html"><span>بعدی</span><small>کنفرانس و میت</small></a></div>
+<div class="pagefoot">
+  <span>bale xyz 1.0.0 · MIT licensed · unofficial client</span>
+  <span>© <span data-year>2026</span> bale xyz contributors</span>
+</div>
+</div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

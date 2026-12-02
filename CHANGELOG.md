@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Added
+- The documentation site is now bilingual: all 20 pages have a full Persian
+  translation under `docs/fa/`, with RTL layout, translated navigation and
+  pager, a Persian search index, and `hreflang` alternates on every page.
+
+### Fixed
+- Sidebar mirrored to the right on RTL pages (an incorrect `row-reverse`
+  override was undoing the writing-direction mirroring).
+- Long API signatures in `.api-head` now wrap instead of overflowing.
+- Filename labels were clipped by a negative margin.
+- Copy buttons overlapped the first line of code on narrow screens; space is
+  now reserved in `pre` on mobile.
+- Removed the invalid `[rdl="rtl"]` CSS selector.
+- Asset and cross-language links in `docs/fa/` now resolve relative to the
+  page, so the site works on GitHub Pages project paths.
+- Stale repository URLs updated from `iliasync` to `iloveforduck`.
+- `build_docs.py --check` now actually detects stale output.
+
 ## [1.0.0] — 2026-12-02
 
 First public release.
@@ -82,12 +102,12 @@ capture (a `.har` file with 105 WebSocket frames):
 Release 1.0.0 was checked end to end before publishing:
 
 - `pytest` — 73 tests passed.
-- `scripts/check_docs.py` — 20 pages, 66 client methods and 7 dynamic helpers
-  verified against the source.
+- `scripts/check_docs.py` — 40 pages (20 English + 20 Persian), 66 client
+  methods and 7 dynamic helpers verified against the source.
 - `ruff check src tests` — clean.
 - The wheel installs into an empty virtualenv, imports, and round-trips an RPC
   (`encode` → `decode`); the `bale-xyz` CLI reports 52 services, 683 RPCs and
   1,960 codecs from the installed copy.
 - The sdist unpacks standalone and passes the same test and docs checks.
 
-[1.0.0]: https://github.com/iliasync/bale-xyz/releases/tag/v1.0.0
+[1.0.0]: https://github.com/iloveforduck/bale-xyz/releases/tag/v1.0.0

@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from build_docs import Page
-
 # ----------------------------------------------------------------------
 API_CLIENT = """
 <h1>Client reference</h1>
@@ -974,7 +972,7 @@ CONTRIBUTING = """
 
 <h2 id="setup">Setup</h2>
 
-<pre><code>git clone https://github.com/iliasync/bale-xyz.git
+<pre><code>git clone https://github.com/iloveforduck/bale-xyz.git
 cd bale-xyz
 python -m venv .venv
 source .venv/bin/activate

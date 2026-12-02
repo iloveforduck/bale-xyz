@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>احراز هویت · bale xyz</title>
+<meta name="description" content="رشته‌های نشست، وارد کردن کوکی مرورگر، ورود با تلفن و پیامک، و توکن ربات.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="احراز هویت · bale xyz">
+<meta property="og:description" content="رشته‌های نشست، وارد کردن کوکی مرورگر، ورود با تلفن و پیامک، و توکن ربات.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="alternate" hreflang="en" href="../auth.html">
+<link rel="alternate" hreflang="fa" href="auth.html">
+<link rel="alternate" hreflang="x-default" href="../auth.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3Eb%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-menu-toggle aria-label="نمایش فهرست">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="logo" href="index.html">
+    <span class="logo-mark">b</span>
+    bale xyz <small>docs</small>
+  </a>
+  <div class="topbar-spacer"></div>
+  <div class="lang-switch" role="group" aria-label="زبان">
+<a href="../auth.html">English</a>
+<a class="active" href="auth.html" aria-current="true">فارسی</a>
+  </div>
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" placeholder="جستجو در مستندات…  /" data-search-input autocomplete="off" spellcheck="false" aria-label="جستجو در مستندات">
+    <div class="search-results" data-search-results role="listbox"></div>
+  </div>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+  <a class="icon-btn" href="https://github.com/iloveforduck/bale-xyz" aria-label="GitHub repository" title="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+  </a>
+</header>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<nav class="nav">
+<div class="nav-group">
+<div class="nav-title">شروع</div>
+<a href="index.html">نمای کلی</a>
+<a href="install.html">نصب</a>
+<a href="quickstart.html">شروع سریع</a>
+<a href="auth.html" class="active">احراز هویت</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">راهنماها</div>
+<a href="messaging.html">پیام‌ها و رسانه</a>
+<a href="chats.html">گفتگوها، گروه‌ها، کاربران</a>
+<a href="conferences.html">کنفرانس و میت</a>
+<a href="bots.html">ربات API</a>
+<a href="events.html">رویدادها و دیسپچر</a>
+<a href="fsm.html">ماشین حالت و FSM</a>
+<a href="raw-rpc.html">دسترسی خام به RPC</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">مرجع</div>
+<a href="api-client.html">مرجع کلاس Client</a>
+<a href="api-types.html">تایپ‌ها و مدل‌ها</a>
+<a href="api-protocol.html">ایندکس پروتکل</a>
+<a href="enums.html">انوم‌ها و خطاها</a>
+<a href="cli.html">خط فرمان</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">زیر هود</div>
+<a href="protocol.html">پروتکل روی شبکه</a>
+<a href="har-verification.html">راستی‌آزمایی HAR</a>
+<a href="limitations.html">محدودیت‌ها</a>
+<a href="contributing.html">مشارکت در توسعه</a>
+</div>
+</nav>
+</aside>
+<main>
+<div class="content">
+
+<aside class="toc" aria-label="در این صفحه">
+<div class="toc-title">در این صفحه</div>
+</aside>
+
+<h1>احراز هویت</h1>
+<p class="lead">
+  <code>Client</code> سه نوع اطلاعات ورود می‌پذیرد و از روی رشته‌ای که به آن
+  می‌دهید، مسیر کد مناسب را انتخاب می‌کند. ربات‌ها و نشست‌های کاربری به‌طور
+  خودکار تشخیص داده می‌شوند.
+</p>
+
+<h2 id="matrix">کدام روش را استفاده کنم؟</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>روش</th><th>اطلاعات ورود</th><th>مناسب برای</th><th>نیاز به نصب اپ؟</th></tr></thead>
+<tbody>
+<tr><td><a href="#session">رشتهٔ نشست</a></td><td><code>"256049633:eyJ…"</code></td><td>سرور، اسکریپت، CI</td><td>قبلاً یک‌بار لاگین شده</td></tr>
+<tr><td><a href="#browser">استخراج از مرورگر</a></td><td>هیچ — کوکی‌ها را می‌خواند</td><td>اسکریپت محلی، مهاجرت از وب</td><td>بله (لاگین در web.bale.ai)</td></tr>
+<tr><td><a href="#phone">تلفن + کد</a></td><td><code>"989120000000"</code></td><td>استقرار تازهٔ headless</td><td>بله، برای دریافت پیامک</td></tr>
+<tr><td><a href="#bot">توکن ربات</a></td><td><code>"123456:ABC…"</code></td><td>ربات‌ها، اعلان‌ها</td><td>خیر</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="session">رشتهٔ نشست</h2>
+
+<p>شکل استاندارد <code>&lt;user_id&gt;:&lt;jwt&gt;</code> است. هر چیزی بعد از اولین دونقطه توکن است، پس JWTهای دارای نقطه هم مشکلی ندارند.</p>
+
+<pre><code>from balexyz import Client
+
+client = Client("256049633:eyJhbGciOiJIUzI1NiJ9.payload.signature")
+await client.start()
+
+print(client.user_id)      # 256049633
+print(client.is_user)      # True</code></pre>
+
+<p>یک‌بار که لاگین شدید آن را خروجی بگیرید و جای امنی نگه دارید:</p>
+
+<pre><code>token = await client.export_session()
+print(token)               # "256049633:eyJhbGciOi..."</code></pre>
+
+<div class="danger">
+  <strong>این رشته یعنی تصاحب کامل حساب.</strong>
+  <p>
+    هر کسی آن را داشته باشد می‌تواند پیام‌های شما را بخواند و بفرستد، حتی در
+    گفتگوهای رمزگذاری‌شده. هرگز آن را commit نکنید، هرگز log نکنید، هرگز در
+    issue نگذارید. مقدار پیش‌فرض <code>session_dir="./sessions"</code> آن را با
+    دسترسی <code>0o600</code> می‌نویسد؛ برای نگهداری فقط در حافظه
+    <code>session_dir=""</code> بدهید.
+  </p>
+</div>
+
+<h2 id="browser">استخراج از مرورگر محلی</h2>
+
+<p>
+  کلاینت وب نشستش را در کوکی‌ها نگه می‌دارد. bale xyz می‌تواند آن‌ها را
+  مستقیماً از پروفایل یک مرورگر لاگین‌شده بخواند — بدون رمز، بدون پیامک.
+</p>
+
+<pre><code>from balexyz import Client, Session
+
+# Automatic: detects firefox / chrome / chromium / edge / brave / opera / vivaldi
+session = Session.from_browser()
+
+# Or be explicit
+session = Session.from_firefox()                    # ~/.mozilla/firefox/...
+session = Session.from_chromium("chrome")           # Windows, macOS, Linux
+session = Session.from_chromium("edge", profile_path="/custom/profile")
+
+client = Client(str(session))
+await client.start()</code></pre>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>سیستم‌عامل</th><th>پشتیبانی‌شده</th></tr></thead>
+<tbody>
+<tr><td>لینوکس</td><td><code>~/.config</code> بومی، Snap، Flatpak</td></tr>
+<tr><td>ویندوز</td><td><code>%APPDATA%</code> / <code>%LOCALAPPDATA%</code></td></tr>
+<tr><td>مک</td><td><code>~/Library/Application Support</code></td></tr>
+<tr><td>اندروید (ترمکس)</td><td>مسیرهای <code>~/../usr/share</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="warn">
+  <strong>کرومیوم هنگام اجرا پایگاه دادهٔ کوکی‌اش را قفل می‌کند.</strong>
+  <p>
+    اول مرورگر را ببندید. اگر نمی‌توانید، <code>profile_path</code> را به یک
+    پوشهٔ پروفایل کپی‌شده اشاره دهید. روی مک ممکن است فایل
+    <code>Cookies</code> با کلیدی از Keychain رمزگذاری شده باشد — bale xyz
+    تلاشی برای رمزگشایی آن نمی‌کند.
+  </p>
+</div>
+
+<h2 id="phone">شمارهٔ تلفن + کد پیامک</h2>
+
+<p>
+  جریان کار این است: <code>StartPhoneAuth</code> ← <code>ValidateCode</code> ←
+  (اختیاری <code>ValidatePassword</code>). کلاینت این مسیر را برای شما طی
+  می‌کند و اگر callback ندهید، با <code>input()</code> ساده از شما می‌پرسد.
+</p>
+
+<pre><code>from balexyz import Client
+
+client = Client(
+    "989120000000",
+    phone_prompt=None,          # the number is already known
+    code_prompt=None,           # → input("Enter verification code: ")
+    password_prompt=None,       # → input("Two-factor password: ")
+    session_name="work",
+)
+await client.start()</code></pre>
+
+<h3 id="custom-prompts">کنترل پرسش‌ها به دست خودتان</h3>
+
+<p>توابع پرسش می‌توانند sync یا async باشند و برای توقف می‌توانند exception بدهند:</p>
+
+<pre><code>import asyncio
+
+async def ask_code(prompt: str) -> str:
+    # e.g. read from Redis, a web form, or a queue
+    return await asyncio.to_thread(input, prompt)
+
+
+client = Client(
+    "989120000000",
+    phone_prompt=lambda _: "989120000000",
+    code_prompt=ask_code,
+    password_prompt=lambda _: "my-2fa-password",
+)</code></pre>
+
+<h3 id="auth-states">سه نتیجهٔ ممکن</h3>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>نتیجه</th><th>کلاینت چه می‌کند</th></tr></thead>
+<tbody>
+<tr><td>کد پذیرفته شد، حساب وجود دارد</td><td>نشست را ذخیره و فوراً وصل می‌شود</td></tr>
+<tr><td>ورود دو‌مرحله‌ای فعال است</td><td><code>ValidateCode</code> هیچ JWT برنمی‌گرداند؛ کلاینت با <code>password_prompt</code>، <code>ValidatePassword</code> را صدا می‌زند</td></tr>
+<tr><td>شمارهٔ جدید</td><td><code>AuthError</code> می‌دهد — ثبت‌نام (<code>SignUp</code>) خودکار انجام نمی‌شود؛ آن را از طریق <a href="raw-rpc.html">RPC خام</a> صدا بزنید</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note">
+  <strong>نحوهٔ ارسال کد بسته به حساب فرق دارد.</strong>
+  <p>
+    <code>StartPhoneAuth</code> مقدار <code>sentCodeType</code> را برمی‌گرداند.
+    وقتی <code>3</code> باشد، کد به‌جای پیامک داخل اپ «بله» می‌آید — کلاینت
+    متن پرسش را متناسب با آن تغییر می‌دهد. برای تلاش دوباره، متدهای
+    <code>ResendCode</code> و <code>CancelCode</code> را در
+    <code>bale.auth.v1.Auth</code> ببینید.
+  </p>
+</div>
+
+<h2 id="bot">توکن ربات</h2>
+
+<p>با الگوی <code>\d+:[A-Za-z0-9_-]{20,}</code> به‌طور خودکار تشخیص داده می‌شود:</p>
+
+<pre><code>bot = Client("123456789:AAH4x-veryLongTokenValueHere")
+await bot.start()
+
+print(bot.is_bot)     # True
+print((await bot.get_me())["first_name"])</code></pre>
+
+<p>حالت ربات فقط با <code>https://tapi.bale.ai</code> حرف می‌زند — هرگز وب‌سوکت کاربر را باز نمی‌کند. بخش <a href="bots.html">Bot API</a> را ببینید.</p>
+
+<h2 id="persistence">ذخیرهٔ نشست</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>آرگومان</th><th>پیش‌فرض</th><th>اثر</th></tr></thead>
+<tbody>
+<tr><td><code>session_dir</code></td><td><code>"./sessions"</code></td><td>پوشهٔ نگهداری نشست‌ها؛ رشتهٔ خالی ذخیره‌سازی را غیرفعال می‌کند</td></tr>
+<tr><td><code>session_name</code></td><td>از روی شناسهٔ کاربر ساخته می‌شود</td><td>نام فایل داخل <code>session_dir</code></td></tr>
+<tr><td><code>device_title</code></td><td><code>"bale xyz"</code></td><td>نامی که در «نشست‌های فعال» «بله» نشان داده می‌شود</td></tr>
+</tbody>
+</table>
+</div>
+
+<pre><code># ephemeral: nothing touches the disk
+client = Client(cred, session_dir="")
+
+# multiple accounts side by side
+work = Client(cred_a, session_dir="sessions", session_name="work")
+personal = Client(cred_b, session_dir="sessions", session_name="personal")</code></pre>
+
+<h2 id="errors">خطاهای احراز هویت</h2>
+
+<pre><code>from balexyz import AuthError, SessionError, ClientStateError
+
+try:
+    await client.start()
+except AuthError as exc:
+    print("rejected:", exc.code, exc.message)       # e.g. 4401 wrong code
+except SessionError as exc:
+    print("cookie extraction failed:", exc)
+except ClientStateError as exc:
+    print("client used before connecting:", exc)</code></pre>
+
+<div class="pager"><a class="prev" href="quickstart.html"><span>قبلی</span><small>شروع سریع</small></a><a class="next" href="messaging.html"><span>بعدی</span><small>پیام‌ها و رسانه</small></a></div>
+<div class="pagefoot">
+  <span>bale xyz 1.0.0 · MIT licensed · unofficial client</span>
+  <span>© <span data-year>2026</span> bale xyz contributors</span>
+</div>
+</div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

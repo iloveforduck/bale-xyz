@@ -34,6 +34,10 @@
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     "Noto Sans", "Vazirmatn", sans-serif;
+  /* Persian pages use a dedicated stack so Arabic-script shaping and
+     line-height behave correctly, with no webfont download. */
+  --sans-fa: "Vazirmatn", "Noto Sans Arabic", "Noto Naskh Arabic", "Geeza Pro",
+    "Segoe UI", Tahoma, "Iranian Sans", "B Nazanin", sans-serif;
   --sidebar-w: 274px;
   --topbar-h: 58px;
   --maxw: 830px;
@@ -292,7 +296,7 @@ pre:hover .copy-btn { opacity: 1; }
 /* file-name label above a block */
 .filename {
   display: flex; align-items: center; gap: 8px;
-  margin: 18px 0 -18px;
+  margin: 18px 0 0;
   padding: 7px 14px;
   background: #262d3a;
   border-radius: var(--radius) var(--radius) 0 0;
@@ -435,7 +439,9 @@ html[data-theme="dark"] .btn-primary:hover { background: #3b7df5; }
   border-bottom: 1px solid var(--line);
   font-family: var(--mono);
   font-size: 13.2px;
-  display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 .api-head .name { font-weight: 700; color: var(--brand-fg); }
 .api-head .kw { color: var(--fg-faint); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
@@ -486,23 +492,79 @@ html[data-theme="dark"] .btn-primary:hover { background: #3b7df5; }
 .toc a.active { color: var(--brand); border-left-color: var(--brand); font-weight: 600; }
 .toc a.lvl3 { padding-left: 22px; font-size: 12.4px; }
 
-/* ---------- rtl ---------- */
-[dir="rtl"] .nav a { border-left: none; border-right: 2px solid transparent; }
+/* ---------- rtl (Persian pages) ---------- */
+[dir="rtl"] {
+  font-family: var(--sans-fa);
+  line-height: 1.85;
+}
+/* `row` already follows the writing direction: in RTL the first flex item
+   (the sidebar) lands on the right.  `row-reverse` would undo that. */
+[dir="rtl"] .shell { flex-direction: row; }
+[dir="rtl"] .sidebar {
+  border-right: none; border-left: 1px solid var(--line);
+  padding: 22px 20px 60px 14px;
+}
+[dir="rtl"] .nav a {
+  border-left: none; border-right: 2px solid transparent;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
 [dir="rtl"] .nav a.active { border-right-color: var(--brand); }
-[dir="rtl"] .sidebar { border-right: none; border-left: 1px solid var(--line); padding: 22px 20px 60px 14px; }
-[dir="rtl"] blockquote { border-left: none; border-right: 3px solid var(--brand); border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
-[dir="rtl"] .steps > li { border-left: none; border-right: 2px solid var(--line); padding: 0 42px 20px 0; margin-left: 0; margin-right: 14px; }
+[dir="rtl"] .nav-title { letter-spacing: 0; text-transform: none; font-size: 11.5px; }
+
+/* Headings and prose read right-to-left; identifiers stay left-to-right. */
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4,
+[dir="rtl"] p, [dir="rtl"] li, [dir="rtl"] td, [dir="rtl"] th,
+[dir="rtl"] .lead, [dir="rtl"] .stat b, [dir="rtl"] .stat span { text-align: right; }
+[dir="rtl"] code, [dir="rtl"] pre, [dir="rtl"] .api-head, [dir="rtl"] .filename {
+  direction: ltr; text-align: left; font-family: var(--mono);
+}
+[dir="rtl"] .api-body dt { direction: ltr; text-align: left; }
+[dir="rtl"] .api-body dd { text-align: right; }
+
+/* Lists, quotes and step markers. */
+[dir="rtl"] ul, [dir="rtl"] ol { padding-left: 0; padding-right: 22px; }
+[dir="rtl"] blockquote {
+  border-left: none; border-right: 3px solid var(--brand);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+[dir="rtl"] .steps > li {
+  border-left: none; border-right: 2px solid var(--line);
+  padding: 0 42px 20px 0; margin-left: 0; margin-right: 14px;
+}
 [dir="rtl"] .steps > li:last-child { border-right-color: transparent; }
 [dir="rtl"] .steps > li::before { left: auto; right: -15px; }
-[rdl="rtl"] .toc a { border-left: none; border-right: 2px solid var(--line); padding-left: 0; padding-right: 11px; }
-[dir="rtl"] .toc a { border-left: none; border-right: 2px solid var(--line); padding: 3.5px 11px 3.5px 0; }
+
+/* Table of contents. */
+[dir="rtl"] .toc a {
+  border-left: none; border-right: 2px solid var(--line);
+  padding: 3.5px 11px 3.5px 0; text-align: right;
+}
 [dir="rtl"] .toc a.active { border-right-color: var(--brand); }
+[dir="rtl"] .toc a.lvl3 { padding-right: 22px; }
+[dir="rtl"] .toc-title { margin: 0 11px 8px 0; letter-spacing: 0; text-transform: none; font-size: 11.5px; }
+
+/* Copy button and search box flip sides. */
 [dir="rtl"] .copy-btn { right: auto; left: 9px; }
 [dir="rtl"] .search-wrap input { padding: 0 32px 0 10px; }
 [dir="rtl"] .search-icon { left: auto; right: 10px; }
+
+/* Pager: "next" moves to the left column and right-aligns in RTL. */
 [dir="rtl"] .pager a.next { text-align: left; }
-[dir="rtl"] .api-body dl { direction: ltr; text-align: left; }
-[dir="rtl"] pre, [dir="rtl"] code, [dir="rtl"] .api-head { direction: ltr; text-align: left; }
+[dir="rtl"] .pager a.prev { text-align: right; }
+
+/* The language switcher keeps its own LTR ordering. */
+.lang-switch { direction: ltr; display: flex; gap: 2px; }
+.lang-switch a {
+  font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
+  padding: 5px 9px; border-radius: 6px; text-decoration: none;
+  color: var(--fg-faint); border: 1px solid var(--line);
+  background: var(--bg-soft); transition: color .12s, border-color .12s;
+}
+.lang-switch a:hover { color: var(--fg); border-color: var(--line-strong); }
+.lang-switch a.active {
+  color: #fff; background: var(--brand); border-color: var(--brand);
+}
+[dir="rtl"] .lang-switch { margin-left: 0; margin-right: 8px; }
 
 /* ---------- responsive ---------- */
 @media (min-width: 1200px) {
@@ -542,7 +604,11 @@ html[data-theme="dark"] .btn-primary:hover { background: #3b7df5; }
   .pager a.next { grid-column: 1; text-align: left; }
   pre { font-size: 12.4px; padding: 14px; margin-left: -3px; margin-right: -3px; }
   .stat b { font-size: 1.3rem; }
+  /* The copy button is always visible on touch, so reserve room for it
+     instead of letting it sit on top of the first line of code. */
   .copy-btn { opacity: 1; }
+  pre { padding-top: 44px; }
+  pre .copy-btn { top: 8px; }
 }
 @media print {
   .topbar, .sidebar, .toc, .pager, .copy-btn, .scrim { display: none !important; }

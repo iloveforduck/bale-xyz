@@ -7,8 +7,6 @@ the in-page table of contents and entries in the search index.
 
 from __future__ import annotations
 
-from build_docs import Page
-
 VERSION = "1.0.0"
 
 
@@ -213,10 +211,10 @@ pip install dist/bale_xyz-1.0.0-py3-none-any.whl</code></pre>
 <h2 id="from-git">Install from a git URL</h2>
 
 <pre><code># latest main
-pip install "git+https://github.com/iliasync/bale-xyz.git"
+pip install "git+https://github.com/iloveforduck/bale-xyz.git"
 
 # pinned tag, with extras
-pip install "bale-xyz[voice] @ git+https://github.com/iliasync/bale-xyz@v1.0.0"</code></pre>
+pip install "bale-xyz[voice] @ git+https://github.com/iloveforduck/bale-xyz@v1.0.0"</code></pre>
 
 <h2 id="verify">Verify the install</h2>
 

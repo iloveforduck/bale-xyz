@@ -8,8 +8,9 @@
 A complete Python client for the **Bale** (بله) messenger — user sessions, bot
 tokens, conferences and every one of the 683 internal RPCs, all in one library.
 
-📖 **[Full documentation](https://iloveforduck.github.io/bale-xyz/)** — 20 pages covering the
-protocol, the client API, all 52 services, auth, messaging, calls and the CLI.
+📖 **[Full documentation](https://iloveforduck.github.io/bale-xyz/)** — 40 pages in **English and
+Persian** ([مستندات فارسی](https://iloveforduck.github.io/bale-xyz/fa/)), covering the protocol,
+the client API, all 52 services, auth, messaging, calls and the CLI.
 
 ```bash
 pip install bale-xyz            # core
@@ -247,14 +248,16 @@ $ bale-xyz describe bale.meet.v1.Meet StartGroupCall
 
 ## Documentation
 
-A complete guide lives in [`docs/`](docs/) — 20 pages, searchable, no build
-step. Open `docs/index.html` in a browser, or serve it:
+A complete guide lives in [`docs/`](docs/) — 40 pages (20 English + 20 Persian),
+searchable, no build step. Open `docs/index.html` in a browser, or serve it:
 
 ```bash
 cd docs && python -m http.server 8000
 ```
 
-The site is plain HTML/CSS/JS and is also published via GitHub Pages.
+English pages are at the root, Persian pages under `docs/fa/` with a right-to-left
+layout, translated navigation, per-locale search and `hreflang` tags. The site is
+plain HTML/CSS/JS and is also published via GitHub Pages.
 
 ## Events
 

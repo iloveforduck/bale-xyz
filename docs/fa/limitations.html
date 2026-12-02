@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محدودیت‌ها · bale xyz</title>
+<meta name="description" content="چه چیزی تأیید شده، چه چیزی تست نشده، شکاف‌های پوشش و نکات عملیاتی.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="محدودیت‌ها · bale xyz">
+<meta property="og:description" content="چه چیزی تأیید شده، چه چیزی تست نشده، شکاف‌های پوشش و نکات عملیاتی.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="alternate" hreflang="en" href="../limitations.html">
+<link rel="alternate" hreflang="fa" href="limitations.html">
+<link rel="alternate" hreflang="x-default" href="../limitations.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3Eb%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-menu-toggle aria-label="نمایش فهرست">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="logo" href="index.html">
+    <span class="logo-mark">b</span>
+    bale xyz <small>docs</small>
+  </a>
+  <div class="topbar-spacer"></div>
+  <div class="lang-switch" role="group" aria-label="زبان">
+<a href="../limitations.html">English</a>
+<a class="active" href="limitations.html" aria-current="true">فارسی</a>
+  </div>
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" placeholder="جستجو در مستندات…  /" data-search-input autocomplete="off" spellcheck="false" aria-label="جستجو در مستندات">
+    <div class="search-results" data-search-results role="listbox"></div>
+  </div>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+  <a class="icon-btn" href="https://github.com/iloveforduck/bale-xyz" aria-label="GitHub repository" title="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+  </a>
+</header>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<nav class="nav">
+<div class="nav-group">
+<div class="nav-title">شروع</div>
+<a href="index.html">نمای کلی</a>
+<a href="install.html">نصب</a>
+<a href="quickstart.html">شروع سریع</a>
+<a href="auth.html">احراز هویت</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">راهنماها</div>
+<a href="messaging.html">پیام‌ها و رسانه</a>
+<a href="chats.html">گفتگوها، گروه‌ها، کاربران</a>
+<a href="conferences.html">کنفرانس و میت</a>
+<a href="bots.html">ربات API</a>
+<a href="events.html">رویدادها و دیسپچر</a>
+<a href="fsm.html">ماشین حالت و FSM</a>
+<a href="raw-rpc.html">دسترسی خام به RPC</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">مرجع</div>
+<a href="api-client.html">مرجع کلاس Client</a>
+<a href="api-types.html">تایپ‌ها و مدل‌ها</a>
+<a href="api-protocol.html">ایندکس پروتکل</a>
+<a href="enums.html">انوم‌ها و خطاها</a>
+<a href="cli.html">خط فرمان</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">زیر هود</div>
+<a href="protocol.html">پروتکل روی شبکه</a>
+<a href="har-verification.html">راستی‌آزمایی HAR</a>
+<a href="limitations.html" class="active">محدودیت‌ها</a>
+<a href="contributing.html">مشارکت در توسعه</a>
+</div>
+</nav>
+</aside>
+<main>
+<div class="content">
+
+<aside class="toc" aria-label="در این صفحه">
+<div class="toc-title">در این صفحه</div>
+</aside>
+
+<h1>محدودیت‌ها</h1>
+<p class="lead">
+  فهرست صادقانه. پیش از اینکه برای کار مهمی به این کتابخانه تکیه کنید، این را
+  بخوانید.
+</p>
+
+<h2 id="untested">با حساب واقعی تست نشده</h2>
+
+<div class="danger">
+  <strong>مسیرهای احراز هویت‌شده از طریق ساختار تأیید شده‌اند، نه با یک نشست زنده.</strong>
+  <p>
+    در زمان توسعه دسترسی به حساب لاگین‌شده نبود. آنچه <em>اثبات شد</em>: دست‌دهی
+    WebSocket به بله می‌رسد و برای توکن بد کد <code>4401</code> برمی‌گرداند،
+    gRPC-web یک <code>transactionHash</code> واقعی برمی‌گرداند، و Bot API یک
+    <code>401</code> واقعی می‌دهد. آنچه <em>اثبات نشد</em>: یک ورود کامل، تحویل
+    واقعی یک پیام، یا دو کلاینت در یک تماس زنده.
+  </p>
+</div>
+
+<p>اولین چیزهایی که با اعتبارنامه خودتان باید اجرا کنید:</p>
+
+<pre><code>client = Client("256049633:eyJ…")
+await client.start()                        # ۱. ورود کار می‌کند
+print(await client.get_me())                # ۲. هویت
+await client.send_message("me", "test")     # ۳. تحویل
+print(await client.create_meet_link())      # ۴. جلسه‌ها
+print(await client.get_ongoing_calls())     # ۵. تماس‌ها</code></pre>
+
+<h2 id="coverage">پوشش wrapper‌ها</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>لایه</th><th>تعداد</th><th>وضعیت</th></tr></thead>
+<tbody>
+<tr><td>RPCهای پروتکل</td><td>683</td><td><span class="badge ok">کامل</span></td></tr>
+<tr><td>متدهای سطح کلاینت</td><td>84</td><td><span class="badge info">جزئی</span></td></tr>
+<tr><td>متدهای Meet</td><td>30 / 30</td><td><span class="badge ok">کامل</span></td></tr>
+<tr><td>پیام‌رسانی</td><td>فقط هسته</td><td><span class="badge info">جزئی</span></td></tr>
+<tr><td>گروه‌ها (۵۰ RPC)</td><td>۴ wrapped</td><td><span class="badge info">جزئی</span></td></tr>
+<tr><td>استوری، نظرسنجی، کیف پول، بانک، تبلیغات</td><td>۰ wrapped</td><td><span class="badge">فقط RPC خام</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>نبود wrapper به معنی نبود قابلیت نیست — <code>client.call(...)</code> به همه ۶۸۳ مورد می‌رسد.</p>
+
+<h2 id="index">انحراف پروتکل</h2>
+
+<p>
+  ایندکس به بیلد وب <code>5.5.1</code> پین شده است. وقتی بله یک endpoint را
+  تغییر دهد، فراخوانی‌ها با <code>UNIMPLEMENTED</code> یا
+  <code>INVALID_ARGUMENT</code> شکست می‌خورند. با
+  <code>scripts/build_protocol_index.py</code> بازتولید کنید.
+</p>
+
+<h2 id="rtc">رسانه</h2>
+
+<ul>
+  <li><strong>ورود به اتاق نیاز به LiveKit دارد.</strong> <code>join_conference</code> بدون <code>connect=True</code> فقط RPCهای فراداده را اجرا می‌کند.</li>
+  <li><strong>بدون کمک‌کننده پردازش صدا.</strong> کتابخانه یک آبجکت اتاق به شما می‌دهد؛ ضبط، میکس و کدک‌ها با شماست.</li>
+  <li><strong>ویدیو اختیاری است ولی کم تست شده.</strong> پیش‌فرض بودن صدا دلیل دارد.</li>
+  <li><strong>ضبط و پخش RPC هستند، نه کپچر محلی.</strong> از زیرساخت بله می‌خواهند کار را انجام دهد.</li>
+</ul>
+
+<h2 id="media-uploads">آپلودها</h2>
+
+<ul>
+  <li>جریان سه‌مرحله‌ای آشکار است، نه پنهان. در بله RPC واحدی به نام «ارسال فایل» وجود ندارد.</li>
+  <li>ابعاد رسانه مسئولیت فراخواننده است؛ کتابخانه <code>1</code> جایگزین می‌کند تا variant از رمزگذاری جان سالم ببرد، که با «درست بودن» یکی نیست.</li>
+  <li>گفتگوهای رمزنگاری‌شده (<code>nasimEncryptedMessage</code>) پشتیبانی نمی‌شوند — آن به تبادل کلید سمت کلاینت نیاز دارد.</li>
+</ul>
+
+<h2 id="browser-extract">استخراج نشست مرورگر</h2>
+
+<ul>
+  <li>Chromium باید بسته باشد، یا پروفایل کپی شود، چون پایگاه داده کوکی قفل است.</li>
+  <li>کوکی‌های رمزنگاری‌شده با Keychain در macOS رمزگشایی نمی‌شوند.</li>
+  <li>تب‌های کانتینری Firefox به‌عنوان کانتینر پیش‌فرض در نظر گرفته می‌شوند.</li>
+</ul>
+
+<h2 id="scale">نکات عملیاتی</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>حوزه</th><th>واقعیت</th></tr></thead>
+<tbody>
+<tr><td>تحویل آپدیت</td><td>صف در حافظه؛ اگر پروسه بمیرد، آپدیت‌های پردازش‌نشده از دست می‌روند</td></tr>
+<tr><td>ذخیره‌سازی FSM</td><td>به‌طور پیش‌فرض <code>MemoryStorage</code> — بین workerها مشترک نیست</td></tr>
+<tr><td>اتصال مجدد</td><td>حلقه backoff خودکار ندارد؛ <code>TransportError</code> را بگیرید و خودتان دوباره وصل شوید</td></tr>
+<tr><td>محدودیت نرخ</td><td>به <code>FloodWait.seconds</code> احترام بگذارید؛ throttle سمت کلاینت وجود ندارد</td></tr>
+<tr><td>تردینگ</td><td>فقط ناهمگام. یک کلاینت برای هر حلقه رویداد.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="legal">حقوقی</h2>
+
+<div class="warn">
+  <strong>کلاینت غیررسمی.</strong>
+  <p>
+    وابسته به بله نیست و تأیید نشده است. استفاده از آن ممکن است با شرایط خدمات
+    بله در تضاد باشد، و حساب‌های خودکار می‌توانند محدود شوند. با حسابی تست
+    کنید که از دست دادنش برایتان قابل تحمل باشد.
+  </p>
+</div>
+
+<div class="pager"><a class="prev" href="har-verification.html"><span>قبلی</span><small>راستی‌آزمایی HAR</small></a><a class="next" href="contributing.html"><span>بعدی</span><small>مشارکت در توسعه</small></a></div>
+<div class="pagefoot">
+  <span>bale xyz 1.0.0 · MIT licensed · unofficial client</span>
+  <span>© <span data-year>2026</span> bale xyz contributors</span>
+</div>
+</div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

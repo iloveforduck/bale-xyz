@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شروع سریع · bale xyz</title>
+<meta name="description" content="پنج دقیقه از pip install تا ارسال پیام و ساختن لینک جلسه.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="شروع سریع · bale xyz">
+<meta property="og:description" content="پنج دقیقه از pip install تا ارسال پیام و ساختن لینک جلسه.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="alternate" hreflang="en" href="../quickstart.html">
+<link rel="alternate" hreflang="fa" href="quickstart.html">
+<link rel="alternate" hreflang="x-default" href="../quickstart.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3Eb%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-menu-toggle aria-label="نمایش فهرست">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="logo" href="index.html">
+    <span class="logo-mark">b</span>
+    bale xyz <small>docs</small>
+  </a>
+  <div class="topbar-spacer"></div>
+  <div class="lang-switch" role="group" aria-label="زبان">
+<a href="../quickstart.html">English</a>
+<a class="active" href="quickstart.html" aria-current="true">فارسی</a>
+  </div>
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" placeholder="جستجو در مستندات…  /" data-search-input autocomplete="off" spellcheck="false" aria-label="جستجو در مستندات">
+    <div class="search-results" data-search-results role="listbox"></div>
+  </div>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+  <a class="icon-btn" href="https://github.com/iloveforduck/bale-xyz" aria-label="GitHub repository" title="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+  </a>
+</header>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<nav class="nav">
+<div class="nav-group">
+<div class="nav-title">شروع</div>
+<a href="index.html">نمای کلی</a>
+<a href="install.html">نصب</a>
+<a href="quickstart.html" class="active">شروع سریع</a>
+<a href="auth.html">احراز هویت</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">راهنماها</div>
+<a href="messaging.html">پیام‌ها و رسانه</a>
+<a href="chats.html">گفتگوها، گروه‌ها، کاربران</a>
+<a href="conferences.html">کنفرانس و میت</a>
+<a href="bots.html">ربات API</a>
+<a href="events.html">رویدادها و دیسپچر</a>
+<a href="fsm.html">ماشین حالت و FSM</a>
+<a href="raw-rpc.html">دسترسی خام به RPC</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">مرجع</div>
+<a href="api-client.html">مرجع کلاس Client</a>
+<a href="api-types.html">تایپ‌ها و مدل‌ها</a>
+<a href="api-protocol.html">ایندکس پروتکل</a>
+<a href="enums.html">انوم‌ها و خطاها</a>
+<a href="cli.html">خط فرمان</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">زیر هود</div>
+<a href="protocol.html">پروتکل روی شبکه</a>
+<a href="har-verification.html">راستی‌آزمایی HAR</a>
+<a href="limitations.html">محدودیت‌ها</a>
+<a href="contributing.html">مشارکت در توسعه</a>
+</div>
+</nav>
+</aside>
+<main>
+<div class="content">
+
+<aside class="toc" aria-label="در این صفحه">
+<div class="toc-title">در این صفحه</div>
+</aside>
+
+<h1>شروع سریع</h1>
+<p class="lead">پنج دقیقه از <code>pip install</code> تا فرستادن یک پیام و ساختن لینک تماس.</p>
+
+<h2 id="hello">۱. سلام کنید</h2>
+
+<div class="filename">hello.py</div>
+<pre><code>import asyncio
+from balexyz import Client
+
+
+async def main() -> None:
+    # A session string is "<user_id>:<jwt>". See the Authentication page.
+    async with Client("256049633:eyJhbGciOi...") as client:
+        print("logged in as", client.user_id)
+
+        await client.send_message("987654321|1", "hello from bale xyz")
+        await client.send_message("me", "note to self")
+
+
+asyncio.run(main())</code></pre>
+
+<div class="note">
+  <strong>چه اتفاقی افتاد.</strong>
+  <p>
+    <code>async with</code> وب‌سوکت را وصل می‌کند، احراز هویت می‌کند و
+    <code>GetMe</code> را صدا می‌زند تا <code>client.me</code> پر شود. peer
+    با مقدار <code>"987654321|1"</code> همان شکل استاندارد <code>id|type</code>
+    در «بله» است. برای شکل‌های کوتاه‌تر، بخش
+    <a href="messaging.html#peers">آدرس‌دهی peer</a> را ببینید.
+  </p>
+</div>
+
+<h2 id="meeting">۲. ساختن لینک تماس</h2>
+
+<p>دقیقاً همان کاری که دکمهٔ «ساخت تماس» مرورگر انجام می‌دهد:</p>
+
+<pre><code>meeting = await client.create_meet_link(title="Team sync", is_public=True)
+
+print(meeting["link"])        # https://meet.bale.ai/i/zfqw-52pog-g5o5
+print(meeting["expires_in"])  # 10800  → three hours</code></pre>
+
+<h2 id="voice">۳. شروع کنفرانس صوتی‌محور برای یک گروه</h2>
+
+<pre><code>result = await client.create_conference(
+    "987654321|2",   # the group
+    voice=True,      # ← audio only; video=False would enable the camera
+)
+call = result["group_call"]
+print(call["id"], call["room"])</code></pre>
+
+<h2 id="events">۴. واکنش به پیام‌های ورودی</h2>
+
+<pre><code>@client.on_message()
+async def handler(message):
+    print(message.text, "from", message.sender_id)
+
+    if message.text == "/ping":
+        await message.reply("pong")
+
+
+await client.run_forever()</code></pre>
+
+<h2 id="bot">۵. یا استفاده از توکن ربات</h2>
+
+<p>همان کلاس. تشخیص خودکار است — رشته‌ای که با <code>123456:ABC…</code> هم‌خوانی دارد، توکن ربات در نظر گرفته می‌شود.</p>
+
+<pre><code>from balexyz import Client
+
+bot = Client("123456789:AAH4x-veryLongTokenValueHere")
+
+async with bot:
+    me = await bot.get_me()
+    print(me["username"])
+
+    await bot.send_message("987654321|1", "beep")</code></pre>
+
+<h2 id="offline">۶. کاوش بدون اطلاعات ورود</h2>
+
+<p>برای آشنایی قبل از داشتن نشست بسیار مفید است:</p>
+
+<pre><code>from balexyz import Client, dynamic
+
+# Describe any of the 683 RPCs — request and response, no network
+print(dynamic.describe("bale.meet.v1.Meet", "StartGroupCall"))
+
+# Build a payload and look at the bytes
+raw = dynamic.encode(
+    "bale.meet.v1.Meet", "GenerateCallLink", {"isPublic": True}
+)
+print(raw.hex())   # 0801  — identical to the browser's frame</code></pre>
+
+<h2 id="patterns">الگوهایی که وقت شما را نجات می‌دهند</h2>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h3>مهلت‌ها</h3>
+    <p><code>Client(cred, timeout=30.0)</code> روی همهٔ RPCها، وب‌سوکت و Bot API اعمال می‌شود.</p>
+  </div>
+  <div class="card">
+    <h3>غیرفعال کردن ذخیرهٔ نشست</h3>
+    <p><code>Client(cred, session_dir="")</code> توکن‌ها را فقط در حافظه نگه می‌دارد. برای تست و CI عالی است.</p>
+  </div>
+  <div class="card">
+    <h3>async یا مسدودکننده</h3>
+    <p><code>await client.run()</code> یک کوروتین را انتظار می‌کشد؛ <code>client.run_forever()</code> مثل تلگرون مسدود می‌ماند.</p>
+  </div>
+  <div class="card">
+    <h3>پرهیز از تلهٔ async</h3>
+    <p>هرگز <code>asyncio.run()</code> را دوبار روی یک کلاینت صدا نزنید. برای هر پروسه یک حلقهٔ رویداد بسازید.</p>
+  </div>
+</div>
+
+<h2 id="next">بعدی کجا برویم</h2>
+
+<ul>
+  <li><a href="auth.html">احراز هویت</a> — سه مسیر ورود و مصالحه‌هایشان</li>
+  <li><a href="messaging.html">پیام‌ها و رسانه</a> — پاسخ، ویرایش، بازارسال، آپلود</li>
+  <li><a href="conferences.html">کنفرانس و میت</a> — تمام سطح تماس</li>
+  <li><a href="raw-rpc.html">RPC خام</a> — رسیدن به ۶۰۰ متد دیگر</li>
+</ul>
+
+<div class="pager"><a class="prev" href="install.html"><span>قبلی</span><small>نصب</small></a><a class="next" href="auth.html"><span>بعدی</span><small>احراز هویت</small></a></div>
+<div class="pagefoot">
+  <span>bale xyz 1.0.0 · MIT licensed · unofficial client</span>
+  <span>© <span data-year>2026</span> bale xyz contributors</span>
+</div>
+</div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

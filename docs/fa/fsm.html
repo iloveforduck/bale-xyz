@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FSM و ماشین حالت · bale xyz</title>
+<meta name="description" content="گفتگوهای چندمرحله‌ای با StatesGroup، State و FSMContext.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="FSM و ماشین حالت · bale xyz">
+<meta property="og:description" content="گفتگوهای چندمرحله‌ای با StatesGroup، State و FSMContext.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="alternate" hreflang="en" href="../fsm.html">
+<link rel="alternate" hreflang="fa" href="fsm.html">
+<link rel="alternate" hreflang="x-default" href="../fsm.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3Eb%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-menu-toggle aria-label="نمایش فهرست">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="logo" href="index.html">
+    <span class="logo-mark">b</span>
+    bale xyz <small>docs</small>
+  </a>
+  <div class="topbar-spacer"></div>
+  <div class="lang-switch" role="group" aria-label="زبان">
+<a href="../fsm.html">English</a>
+<a class="active" href="fsm.html" aria-current="true">فارسی</a>
+  </div>
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" placeholder="جستجو در مستندات…  /" data-search-input autocomplete="off" spellcheck="false" aria-label="جستجو در مستندات">
+    <div class="search-results" data-search-results role="listbox"></div>
+  </div>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+  <a class="icon-btn" href="https://github.com/iloveforduck/bale-xyz" aria-label="GitHub repository" title="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+  </a>
+</header>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<nav class="nav">
+<div class="nav-group">
+<div class="nav-title">شروع</div>
+<a href="index.html">نمای کلی</a>
+<a href="install.html">نصب</a>
+<a href="quickstart.html">شروع سریع</a>
+<a href="auth.html">احراز هویت</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">راهنماها</div>
+<a href="messaging.html">پیام‌ها و رسانه</a>
+<a href="chats.html">گفتگوها، گروه‌ها، کاربران</a>
+<a href="conferences.html">کنفرانس و میت</a>
+<a href="bots.html">ربات API</a>
+<a href="events.html">رویدادها و دیسپچر</a>
+<a href="fsm.html" class="active">ماشین حالت و FSM</a>
+<a href="raw-rpc.html">دسترسی خام به RPC</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">مرجع</div>
+<a href="api-client.html">مرجع کلاس Client</a>
+<a href="api-types.html">تایپ‌ها و مدل‌ها</a>
+<a href="api-protocol.html">ایندکس پروتکل</a>
+<a href="enums.html">انوم‌ها و خطاها</a>
+<a href="cli.html">خط فرمان</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">زیر هود</div>
+<a href="protocol.html">پروتکل روی شبکه</a>
+<a href="har-verification.html">راستی‌آزمایی HAR</a>
+<a href="limitations.html">محدودیت‌ها</a>
+<a href="contributing.html">مشارکت در توسعه</a>
+</div>
+</nav>
+</aside>
+<main>
+<div class="content">
+
+<aside class="toc" aria-label="در این صفحه">
+<div class="toc-title">در این صفحه</div>
+</aside>
+
+<h1>FSM و ماشین حالت</h1>
+<p class="lead">
+  یک ماشین حالت متناهی کوچک و بدون وابستگی برای گفتگوهای چندمرحله‌ای —
+  ویزارد، آنبوردینگ، فرم‌ها.
+</p>
+
+<h2 id="concepts">سه قطعه</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>قطعه</th><th>نقش</th></tr></thead>
+<tbody>
+<tr><td><code>StatesGroup</code></td><td>حالت‌ها را به‌صورت attribute کلاس اعلام می‌کند</td></tr>
+<tr><td><code>State</code></td><td>یک حالت نام‌دار درون یک گروه</td></tr>
+<tr><td><code>FSMContext</code></td><td>حالت + دادهٔ آزاد برای هر کاربر، با پشتیبانی ذخیره‌ساز</td></tr>
+</tbody>
+</table>
+</div>
+
+<pre><code>from balexyz.fsm import State, StatesGroup
+
+
+class Order(StatesGroup):
+    waiting_item = State()
+    waiting_address = State()
+    confirm = State()</code></pre>
+
+<h2 id="flow">یک ویزارد کامل</h2>
+
+<pre><code>from balexyz import Client, filters
+from balexyz.fsm import State, StatesGroup
+
+client = Client("256049633:eyJ…")
+
+
+class Order(StatesGroup):
+    item = State()
+    address = State()
+
+
+@client.on_message(filters.command("order"))
+async def begin(message):
+    ctx = message.get_fsm_context()
+    await ctx.set_state(Order.item)
+    await message.reply("Which item?")
+
+
+@client.on_message(filters.text)
+async def step(message):
+    ctx = message.get_fsm_context()
+    state = await ctx.get_state()
+
+    if state == Order.item.state:
+        await ctx.update_data(item=message.text)
+        await ctx.set_state(Order.address)
+        await message.reply("Shipping address?")
+
+    elif state == Order.address.state:
+        await ctx.update_data(address=message.text)
+        data = await ctx.get_data()
+        await ctx.finish()
+        await message.reply(f"Ordered {data['item']} to {data['address']}")</code></pre>
+
+<h2 id="context">متدهای context</h2>
+
+<div class="api">
+  <div class="api-head"><span class="name">FSMContext</span> — set_state، get_state، set_data، get_data، update_data، clear</div>
+  <div class="api-body">
+    <dl>
+      <dt>set_state(state)</dt><dd>ذخیرهٔ یک حالت (برای reset مقدار <code>None</code> بدهید)</dd>
+      <dt>get_state()</dt><dd>رشتهٔ حالت فعلی، یا <code>None</code></dd>
+      <dt>set_data(**kw)</dt><dd>جایگزینی کل داده</dd>
+      <dt>get_data()</dt><dd>خواندن داده به‌صورت dict</dd>
+      <dt>update_data(**kw)</dt><dd>ادغام کلیدها در داده</dd>
+      <dt>clear()</dt><dd>بازنشانی هم حالت و هم داده</dd>
+    </dl>
+  </div>
+</div>
+
+<h2 id="storage">ذخیره‌ساز</h2>
+
+<p>پیش‌فرض <code>MemoryStorage</code> است که با ری‌استارت از بین می‌رود. برای هر کار واقعی، ذخیره‌ساز خودتان را بیاورید:</p>
+
+<pre><code>from balexyz.fsm import MemoryStorage
+
+storage = MemoryStorage()
+
+class RedisStorage:
+    async def get_state(self, key): ...
+    async def set_state(self, key, state): ...
+    async def get_data(self, key): ...
+    async def set_data(self, key, data): ...
+    async def finish(self, key): ...</code></pre>
+
+<div class="note">
+  <strong>ذخیرهٔ حافظه‌ای برای یک پروسه کافی است.</strong>
+  <p>
+    اگر چند worker اجرا می‌کنید، هرکدام نمای مستقلی از گفتگو خواهند داشت.
+    قبل از مقیاس‌پذیری، رابط پنج‌متدی بالا را با Redis یا Postgres پیاده کنید.
+  </p>
+</div>
+
+<h2 id="caveat">دو چیز که باید مراقبشان باشید</h2>
+
+<ul>
+  <li><strong>همپوشانی فیلترها.</strong> یک handler فراگیر <code>filters.text</code> پیام <code>/order</code> را هم می‌بیند. با <code>if state is None: return</code> در ابتدای handler مرحله‌ای محافظت کنید.</li>
+  <li><strong>گروه‌ها per-user هستند.</strong> کلید context از شناسهٔ فرستنده ساخته می‌شود، پس یک گفتگوی گروهی با ده نفر، ده گفتگوی مستقل نگه می‌دارد.</li>
+</ul>
+
+<div class="pager"><a class="prev" href="events.html"><span>قبلی</span><small>رویدادها و دیسپچر</small></a><a class="next" href="raw-rpc.html"><span>بعدی</span><small>دسترسی خام به RPC</small></a></div>
+<div class="pagefoot">
+  <span>bale xyz 1.0.0 · MIT licensed · unofficial client</span>
+  <span>© <span data-year>2026</span> bale xyz contributors</span>
+</div>
+</div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رویدادها و dispatcher · bale xyz</title>
+<meta name="description" content="هندلرهای سبک Telethon و Pyrogram، فیلترها، کلاس‌های رویداد و گرفتن دستی آپدیت‌ها.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="رویدادها و dispatcher · bale xyz">
+<meta property="og:description" content="هندلرهای سبک Telethon و Pyrogram، فیلترها، کلاس‌های رویداد و گرفتن دستی آپدیت‌ها.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="alternate" hreflang="en" href="../events.html">
+<link rel="alternate" hreflang="fa" href="events.html">
+<link rel="alternate" hreflang="x-default" href="../events.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3Eb%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-menu-toggle aria-label="نمایش فهرست">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="logo" href="index.html">
+    <span class="logo-mark">b</span>
+    bale xyz <small>docs</small>
+  </a>
+  <div class="topbar-spacer"></div>
+  <div class="lang-switch" role="group" aria-label="زبان">
+<a href="../events.html">English</a>
+<a class="active" href="events.html" aria-current="true">فارسی</a>
+  </div>
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" placeholder="جستجو در مستندات…  /" data-search-input autocomplete="off" spellcheck="false" aria-label="جستجو در مستندات">
+    <div class="search-results" data-search-results role="listbox"></div>
+  </div>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+  <a class="icon-btn" href="https://github.com/iloveforduck/bale-xyz" aria-label="GitHub repository" title="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+  </a>
+</header>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<nav class="nav">
+<div class="nav-group">
+<div class="nav-title">شروع</div>
+<a href="index.html">نمای کلی</a>
+<a href="install.html">نصب</a>
+<a href="quickstart.html">شروع سریع</a>
+<a href="auth.html">احراز هویت</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">راهنماها</div>
+<a href="messaging.html">پیام‌ها و رسانه</a>
+<a href="chats.html">گفتگوها، گروه‌ها، کاربران</a>
+<a href="conferences.html">کنفرانس و میت</a>
+<a href="bots.html">ربات API</a>
+<a href="events.html" class="active">رویدادها و دیسپچر</a>
+<a href="fsm.html">ماشین حالت و FSM</a>
+<a href="raw-rpc.html">دسترسی خام به RPC</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">مرجع</div>
+<a href="api-client.html">مرجع کلاس Client</a>
+<a href="api-types.html">تایپ‌ها و مدل‌ها</a>
+<a href="api-protocol.html">ایندکس پروتکل</a>
+<a href="enums.html">انوم‌ها و خطاها</a>
+<a href="cli.html">خط فرمان</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">زیر هود</div>
+<a href="protocol.html">پروتکل روی شبکه</a>
+<a href="har-verification.html">راستی‌آزمایی HAR</a>
+<a href="limitations.html">محدودیت‌ها</a>
+<a href="contributing.html">مشارکت در توسعه</a>
+</div>
+</nav>
+</aside>
+<main>
+<div class="content">
+
+<aside class="toc" aria-label="در این صفحه">
+<div class="toc-title">در این صفحه</div>
+</aside>
+
+<h1>رویدادها و دیسپچر</h1>
+<p class="lead">
+  عمداً دو سبک decorator: <code>@client.on_event(NewMessage)</code> تلگرون و
+  <code>@client.on_message(filters.command("start"))</code> پایروگرام. handlerها
+  می‌توانند sync یا async باشند.
+</p>
+
+<h2 id="decorators">سه decorator</h2>
+
+<div class="api">
+  <div class="api-head"><span class="name">on_message</span>(filter=None)</div>
+  <div class="api-body"><p>یک handler برای <code>NewMessage</code> ثبت می‌کند. callback یک <code>Message</code> می‌گیرد.</p></div>
+</div>
+
+<div class="api">
+  <div class="api-head"><span class="kw">async</span> <span class="name">on_event</span>(*event_classes)</div>
+  <div class="api-body"><p>یک handler برای یک یا چند کلاس رویداد، مثل <code>Reaction</code> یا <code>ChatAction</code>، ثبت می‌کند.</p></div>
+</div>
+
+<div class="api">
+  <div class="api-head"><span class="name">on_update</span>(handler)</div>
+  <div class="api-body"><p>فریم‌های خام <code>ws_update</code> به‌صورت dict — بدون رمزگشایی، حداکثر وفاداری.</p></div>
+</div>
+
+<pre><code>from balexyz import Client, NewMessage, filters
+
+client = Client("256049633:eyJ…")
+
+
+@client.on_message()
+async def everything(message):
+    print(message.text)
+
+
+@client.on_message(filters.command("start"))
+async def start(message):
+    await message.reply("hello!")
+
+
+@client.on_message(filters.command("ping"))
+async def ping(message):
+    await message.reply("pong")
+
+
+@client.on_message(filters.regex(r"^order #(\d+)$"))
+async def order(message):
+    print("order id:", message.matches[1])
+
+
+@client.on_update
+def raw(update: dict):
+    print("raw frame", update.get("update"))
+
+
+await client.run_forever()</code></pre>
+
+<h2 id="filters">فیلترها</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>فیلتر</th><th>چه چیزی را می‌گیرد</th></tr></thead>
+<tbody>
+<tr><td><code>filters.command("start")</code></td><td><code>/start</code> و <code>/start@bot</code></td></tr>
+<tr><td><code>filters.regex(pattern)</code></td><td>روی <code>message.text</code>؛ گروه‌ها در <code>message.matches</code></td></tr>
+<tr><td><code>filters.text</code></td><td>متن غیرخالی دارد</td></tr>
+<tr><td><code>filters.private</code> / <code>group</code> / <code>channel</code></td><td>نوع گفتگو</td></tr>
+<tr><td><code>filters.incoming</code> / <code>outgoing</code></td><td>جهت</td></tr>
+<tr><td><code>filters.photo</code> / <code>document</code> / <code>voice</code> و…</td><td>نوع رسانه</td></tr>
+<tr><td><code>filters.chat(id)</code> / <code>from_user(id)</code></td><td>محدود کردن دامنه</td></tr>
+<tr><td><code>filters.all</code></td><td>همه‌چیز (پیش‌فرض)</td></tr>
+<tr><td><code>f1 &amp; f2</code>، <code>f1 | f2</code>، <code>~f1</code></td><td>و، یا، نه</td></tr>
+</tbody>
+</table>
+</div>
+
+<pre><code>from balexyz import filters
+
+@client.on_message(filters.private &amp; filters.text)
+async def dm(message): ...
+
+@client.on_message(filters.chat("987654321|2") &amp; filters.command("deploy"))
+async def deploy(message): ...
+
+@client.on_message(filters.photo | filters.video,)
+async def media(message): ...
+
+@client.on_message(~filters.outgoing)
+async def only_incoming(message): ...</code></pre>
+
+<h2 id="event-types">انواع رویداد</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>کلاس</th><th>کِی رخ می‌دهد</th><th>اعضای مفید</th></tr></thead>
+<tbody>
+<tr><td><code>NewMessage</code></td><td>پیامی می‌رسد یا فرستاده می‌شود</td><td><code>text</code>، <code>reply()</code>، <code>delete()</code>، <code>react()</code>، <code>get_fsm_context()</code></td></tr>
+<tr><td><code>MessageEdited</code></td><td>محتوا تغییر می‌کند</td><td><code>message</code></td></tr>
+<tr><td><code>MessageSent</code></td><td>تأیید تحویل برای پیام خودتان</td><td><code>raw</code></td></tr>
+<tr><td><code>MessageDeleted</code></td><td>پیامی حذف می‌شود</td><td><code>raw</code></td></tr>
+<tr><td><code>MessageRead</code></td><td>رسید خواندن</td><td><code>is_inbox</code></td></tr>
+<tr><td><code>Reaction</code></td><td>کسی واکنش نشان می‌دهد</td><td><code>raw</code></td></tr>
+<tr><td><code>ChatAction</code></td><td>پیوستن / ترک کردن / اخراج / تغییر عنوان</td><td><code>user_joined()</code>، <code>user_left()</code>، <code>user_kicked()</code>، <code>reply()</code></td></tr>
+<tr><td><code>CallbackQuery</code></td><td>دکمهٔ درون‌خطی زده می‌شود</td><td><code>data_str</code>، <code>answer()</code>، <code>edit()</code></td></tr>
+<tr><td><code>UserTyping</code></td><td>وضعیت در حال نوشتن</td><td><code>is_typing</code></td></tr>
+<tr><td><code>UserUpdate</code></td><td>آنلاین / آفلاین / تغییر پروفایل</td><td><code>is_online</code>، <code>is_offline</code></td></tr>
+<tr><td><code>JoinRequest</code></td><td>کسی می‌خواهد به گروه بپیوندد</td><td><code>approve()</code>، <code>decline()</code></td></tr>
+<tr><td><code>Raw</code></td><td>هر چیزی که کتابخانه هنوز مدل نمی‌کند</td><td><code>kind</code>، <code>data</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<pre><code>from balexyz.events import CallbackQuery, ChatAction
+
+@client.on_event(CallbackQuery)
+async def button(event):
+    if event.data_str == "confirm":
+        await event.answer("done")
+        await event.edit("confirmed ✅")
+
+@client.on_event(ChatAction)
+async def membership(event):
+    if event.user_joined():
+        await event.reply("welcome!")</code></pre>
+
+<h2 id="pulling">کشیدن به‌جای فشار دادن</h2>
+
+<p>وقتی حلقهٔ دستی می‌خواهید مفید است:</p>
+
+<pre><code># raw frames
+frame = await client.next_update(timeout=10)
+
+async for frame in client.iter_updates():
+    print(frame)
+
+# typed events
+event = await client.next_event(timeout=10)
+async for event in client.iter_events():
+    print(type(event).__name__)</code></pre>
+
+<h2 id="lifecycle">اجرا</h2>
+
+<pre><code># await a single coroutine after connecting
+async def work(client):
+    await client.send_message("me", "started")
+
+await client.run(work)
+
+# or block like Telethon
+client.run_forever()</code></pre>
+
+<div class="warn">
+  <strong>خطای handlerها ایزوله است.</strong>
+  <p>
+    اگر handler exception بدهد، از طریق
+    <code>logging.getLogger("balexyz.client")</code> لاگ می‌شود و به
+    error handlerهای <code>Dispatcher</code> سپرده می‌شود که با امضای
+    <code>(error, client)</code> صدا زده می‌شوند. اگر هیچ error handler ثبت
+    نشده باشد، exception از taskِ آپدیت بیرون می‌زند. یکی اضافه کنید تا خبردار
+    شوید:
+  </p>
+  <pre><code>client.dispatcher.add_error_handler(lambda error, client: print("failed:", error))</code></pre>
+</div>
+
+<div class="pager"><a class="prev" href="bots.html"><span>قبلی</span><small>ربات API</small></a><a class="next" href="fsm.html"><span>بعدی</span><small>ماشین حالت و FSM</small></a></div>
+<div class="pagefoot">
+  <span>bale xyz 1.0.0 · MIT licensed · unofficial client</span>
+  <span>© <span data-year>2026</span> bale xyz contributors</span>
+</div>
+</div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from build_docs import Page
-
 # ----------------------------------------------------------------------
 CHATS = """
 <h1>Chats, groups and users</h1>

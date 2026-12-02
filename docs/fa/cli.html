@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خط فرمان · bale xyz</title>
+<meta name="description" content="CLI کتابخانه bale-xyz: info، services، methods، search و describe.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="خط فرمان · bale xyz">
+<meta property="og:description" content="CLI کتابخانه bale-xyz: info، services، methods، search و describe.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="alternate" hreflang="en" href="../cli.html">
+<link rel="alternate" hreflang="fa" href="cli.html">
+<link rel="alternate" hreflang="x-default" href="../cli.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3Eb%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-menu-toggle aria-label="نمایش فهرست">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="logo" href="index.html">
+    <span class="logo-mark">b</span>
+    bale xyz <small>docs</small>
+  </a>
+  <div class="topbar-spacer"></div>
+  <div class="lang-switch" role="group" aria-label="زبان">
+<a href="../cli.html">English</a>
+<a class="active" href="cli.html" aria-current="true">فارسی</a>
+  </div>
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" placeholder="جستجو در مستندات…  /" data-search-input autocomplete="off" spellcheck="false" aria-label="جستجو در مستندات">
+    <div class="search-results" data-search-results role="listbox"></div>
+  </div>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+  <a class="icon-btn" href="https://github.com/iloveforduck/bale-xyz" aria-label="GitHub repository" title="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+  </a>
+</header>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<nav class="nav">
+<div class="nav-group">
+<div class="nav-title">شروع</div>
+<a href="index.html">نمای کلی</a>
+<a href="install.html">نصب</a>
+<a href="quickstart.html">شروع سریع</a>
+<a href="auth.html">احراز هویت</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">راهنماها</div>
+<a href="messaging.html">پیام‌ها و رسانه</a>
+<a href="chats.html">گفتگوها، گروه‌ها، کاربران</a>
+<a href="conferences.html">کنفرانس و میت</a>
+<a href="bots.html">ربات API</a>
+<a href="events.html">رویدادها و دیسپچر</a>
+<a href="fsm.html">ماشین حالت و FSM</a>
+<a href="raw-rpc.html">دسترسی خام به RPC</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">مرجع</div>
+<a href="api-client.html">مرجع کلاس Client</a>
+<a href="api-types.html">تایپ‌ها و مدل‌ها</a>
+<a href="api-protocol.html">ایندکس پروتکل</a>
+<a href="enums.html">انوم‌ها و خطاها</a>
+<a href="cli.html" class="active">خط فرمان</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">زیر هود</div>
+<a href="protocol.html">پروتکل روی شبکه</a>
+<a href="har-verification.html">راستی‌آزمایی HAR</a>
+<a href="limitations.html">محدودیت‌ها</a>
+<a href="contributing.html">مشارکت در توسعه</a>
+</div>
+</nav>
+</aside>
+<main>
+<div class="content">
+
+<aside class="toc" aria-label="در این صفحه">
+<div class="toc-title">در این صفحه</div>
+</aside>
+
+<h1>خط فرمان</h1>
+<p class="lead">
+  یک کاوشگر فقط‌خواندنی برای پروتکل که همراه پکیج نصب می‌شود. بدون اعتبارنامه،
+  بدون شبکه.
+</p>
+
+<h2 id="commands">دستورها</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>دستور</th><th>خروجی</th></tr></thead>
+<tbody>
+<tr><td><code>bale-xyz info</code></td><td>نسخه، تعداد سرویس و متد، نسخه ایندکس</td></tr>
+<tr><td><code>bale-xyz services</code></td><td>هر سرویس با تعداد متد، نزولی</td></tr>
+<tr><td><code>bale-xyz services --json</code></td><td>همان، به شکل JSON</td></tr>
+<tr><td><code>bale-xyz methods</code></td><td>همه ۶۸۳ جفت <code>service.method</code></td></tr>
+<tr><td><code>bale-xyz methods -s SERVICE</code></td><td>فقط یک سرویس</td></tr>
+<tr><td><code>bale-xyz search TERM…</code></td><td>تطبیق زیررشته روی نام سرویس و متد</td></tr>
+<tr><td><code>bale-xyz describe SERVICE METHOD</code></td><td>امضای درخواست/پاسخ</td></tr>
+<tr><td><code>bale-xyz version</code></td><td>فقط رشته نسخه</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="examples">مثال‌ها</h2>
+
+<pre><code>$ bale-xyz info
+bale-xyz 1.0.0
+  services        : 52
+  RPC methods     : 683
+  wire codecs     : 1960
+  index release   : web@5.5.1+169491</code></pre>
+
+<pre><code>$ bale-xyz services | head -5
+ 123  bale.advertisement.v1.Advertisement
+  50  bale.groups.v1.Groups
+  43  bale.messaging.v2.Messaging
+  36  bale.users.v1.Users
+  30  bale.kifpool.v1.Kifpool</code></pre>
+
+<pre><code>$ bale-xyz methods -s bale.meet.v1.Meet
+bale.meet.v1.Meet (30 methods)
+  AcceptCall
+  AnswerCallJoinRequest
+  AskToJoinCall
+  ...</code></pre>
+
+<pre><code>$ bale-xyz describe bale.meet.v1.Meet StartGroupCall
+bale.meet.v1.Meet.StartGroupCall(peer: message, randomId: int64, video: bool,
+  mode: int32, invitees: list[message])
+  -> {groupCall: message, seq: int32}</code></pre>
+
+<pre><code>$ bale-xyz search upload
+ai.bale.server.Files.GetNasimFileUploadResume
+ai.bale.server.Files.GetNasimFileUploadUrl
+ai.bale.server.Files.GetUploadLimits</code></pre>
+
+<h2 id="python-m">بدون نقطه ورود</h2>
+
+<p>همان کار به شکل ماژول هم کار می‌کند، اگر پوشه اسکریپت‌ها روی <code>PATH</code> نباشد:</p>
+
+<pre><code>python -m balexyz info
+python -m balexyz search story</code></pre>
+
+<div class="pager"><a class="prev" href="enums.html"><span>قبلی</span><small>انوم‌ها و خطاها</small></a><a class="next" href="protocol.html"><span>بعدی</span><small>پروتکل روی شبکه</small></a></div>
+<div class="pagefoot">
+  <span>bale xyz 1.0.0 · MIT licensed · unofficial client</span>
+  <span>© <span data-year>2026</span> bale xyz contributors</span>
+</div>
+</div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
