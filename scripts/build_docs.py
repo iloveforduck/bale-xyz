@@ -261,6 +261,7 @@ FOOT = """{pager}
   <span>© <span data-year>2026</span> bale xyz contributors</span>
 </div>
 </div>
+{toc}
 </main>
 </div>
 <script src="{asset_prefix}assets/app.js"></script>
@@ -438,9 +439,14 @@ def render(page: Page, locale: Locale, version: str) -> str:
         lang_links=build_lang_links(locale, page.slug),
     )
     pager = build_pager(locale, page.slug)
-    foot = FOOT.format(pager=pager, version=version, asset_prefix=asset_prefix)
+    # The TOC is a sibling of .content, not a child.  app.js scans
+    # ".content h2[id]" to build it, and keeping it outside the article stops
+    # the sticky column from floating over the text while scrolling.
     toc = TOC.format(toc_label=html_mod.escape(text["toc_label"])) if page.toc else ""
-    return head + toc + body + "\n" + foot
+    foot = FOOT.format(
+        pager=pager, version=version, asset_prefix=asset_prefix, toc=toc
+    )
+    return head + body + "\n" + foot
 
 
 def main(argv: list[str] | None = None) -> int:
