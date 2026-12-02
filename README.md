@@ -1,7 +1,15 @@
 # bale xyz
 
+[![CI](https://github.com/iloveforduck/bale-xyz/actions/workflows/ci.yml/badge.svg)](https://github.com/iloveforduck/bale-xyz/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-live-brightgreen)](https://iloveforduck.github.io/bale-xyz/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 A complete Python client for the **Bale** (بله) messenger — user sessions, bot
 tokens, conferences and every one of the 683 internal RPCs, all in one library.
+
+📖 **[Full documentation](https://iloveforduck.github.io/bale-xyz/)** — 20 pages covering the
+protocol, the client API, all 52 services, auth, messaging, calls and the CLI.
 
 ```bash
 pip install bale-xyz            # core
