@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferences &amp; Meet · bale xyz</title>
+<meta name="description" content="Voice-first conferences: meet links, group calls, private calls, moderation, recording and streaming.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Conferences &amp; Meet · bale xyz">
+<meta property="og:description" content="Voice-first conferences: meet links, group calls, private calls, moderation, recording and streaming.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3Eb%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-menu-toggle aria-label="Toggle navigation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="logo" href="index.html">
+    <span class="logo-mark">b</span>
+    bale xyz <small>docs</small>
+  </a>
+  <div class="topbar-spacer"></div>
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" placeholder="Search docs…  /" data-search-input autocomplete="off" spellcheck="false" aria-label="Search documentation">
+    <div class="search-results" data-search-results role="listbox"></div>
+  </div>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+  <a class="icon-btn" href="https://github.com/iliasync/bale-xyz" aria-label="GitHub repository" title="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+  </a>
+</header>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<nav class="nav">
+<div class="nav-group">
+<div class="nav-title">Getting started</div>
+<a href="index.html">Overview</a>
+<a href="install.html">Installation</a>
+<a href="quickstart.html">Quick start</a>
+<a href="auth.html">Authentication</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Guides</div>
+<a href="messaging.html">Messages &amp; media</a>
+<a href="chats.html">Chats, groups, users</a>
+<a href="conferences.html" class="active">Conferences &amp; Meet</a>
+<a href="bots.html">Bot API</a>
+<a href="events.html">Events &amp; dispatcher</a>
+<a href="fsm.html">FSM &amp; state machines</a>
+<a href="raw-rpc.html">Raw RPC escape hatch</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Reference</div>
+<a href="api-client.html">Client reference</a>
+<a href="api-types.html">Types &amp; models</a>
+<a href="api-protocol.html">Protocol index</a>
+<a href="enums.html">Enums &amp; errors</a>
+<a href="cli.html">Command line</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Under the hood</div>
+<a href="protocol.html">Wire protocol</a>
+<a href="har-verification.html">HAR verification</a>
+<a href="limitations.html">Limitations</a>
+<a href="contributing.html">Contributing</a>
+</div>
+</nav>
+</aside>
+<main>
+<div class="content">
+
+<aside class="toc" aria-label="On this page">
+<div class="toc-title">On this page</div>
+</aside>
+
+<h1>Conferences &amp; Meet</h1>
+<p class="lead">
+  All <strong>30</strong> <code>bale.meet.v1.Meet</code> RPCs have a typed
+  wrapper. Voice is the default; video is opt-in. Payloads for the four core
+  calls are verified byte-for-byte against a real browser capture.
+</p>
+
+<div class="success">
+  <strong>Audio first, by design.</strong>
+  <p>
+    <code>create_conference(..., voice=True)</code> sends
+    <code>StartGroupCall</code> with <code>video=False</code>. That is what the
+    web client does for a voice room — the camera stays off and no video track
+    is published.
+  </p>
+</div>
+
+<h2 id="vocabulary">Three different things people call "a call"</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Thing</th><th>Entry point</th><th>Lifetime</th><th>Participants</th></tr></thead>
+<tbody>
+<tr><td><strong>Meet link</strong></td><td><code>create_meet_link()</code></td><td>Persistent room with a URL</td><td>Anyone with the link</td></tr>
+<tr><td><strong>Group conference</strong></td><td><code>create_conference(peer)</code></td><td>Bound to a chat</td><td>Chat members</td></tr>
+<tr><td><strong>Private call</strong></td><td><code>start_call(peer)</code></td><td>One-to-one, rings</td><td>Two</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="meet-link">Create a Meet link</h2>
+
+<p>This is the browser's "create call" button, reproduced exactly:</p>
+
+<pre><code>meeting = await client.create_meet_link(
+    title="Team sync",     # optional; triggers SetLinkTitle
+    is_public=True,        # anyone with the URL can join
+    voice=True,            # audio-only room
+)
+
+meeting["link"]                  # https://meet.bale.ai/i/zfqw-52pog-g5o5
+meeting["expires_in"]            # 10800 seconds → 3 hours
+meeting["group_call"]["id"]      # 3989589941225409291
+meeting["group_call"]["mode"]    # 3 → multi-peer</code></pre>
+
+<div class="api">
+  <div class="api-head"><span class="kw">async</span> <span class="name">create_meet_link</span>(*, title=None, is_public=True, voice=True)</div>
+  <div class="api-body">
+    <dl>
+      <dt>emits</dt><dd><code>GenerateCallLink</code> → <code>SetLinkTitle</code> (only if a title is given)</dd>
+      <dt>returns</dt><dd><code>{link, expires_in, group_call}</code></dd>
+    </dl>
+  </div>
+</div>
+
+<h2 id="group-call">Group conference</h2>
+
+<pre><code>result = await client.create_conference(
+    "987654321|2",       # the group peer
+    voice=True,          # False → video
+    mode="group",        # "group" | "multi_peer" | "live"
+    public=False,
+    title=None,
+    invitees=(),
+)
+
+call = result["group_call"]
+print(call["id"], call["room"], call["voice"])</code></pre>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th><code>mode</code></th><th>Int</th><th>Browser equivalent</th><th><code>video</code></th></tr></thead>
+<tbody>
+<tr><td><code>"group"</code></td><td>2</td><td>Group voice/video room</td><td><code>False</code> → audio</td></tr>
+<tr><td><code>"multi_peer"</code></td><td>3</td><td><code>startMultiPeerCall</code> in the JS bundle</td><td><code>False</code> → audio</td></tr>
+<tr><td><code>"live"</code></td><td>4</td><td>Live broadcast</td><td><code>False</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note">
+  <strong>About <code>startMultiPeerCall</code>.</strong>
+  <p>
+    That identifier exists in the web bundle but <em>not</em> in the protocol. It
+    is a client-side helper that ends up calling
+    <code>StartGroupCall</code> with <code>mode=3</code>. bale xyz maps it to
+    <code>mode="multi_peer"</code> rather than inventing a method.
+  </p>
+</div>
+
+<h2 id="join">Join, and actually connect</h2>
+
+<p>Joining is two separate systems — an RPC for membership, then a WebRTC connection:</p>
+
+<pre><code>conn = await client.join_conference(
+    call_id,
+    name="Alice",
+    connect=False,        # just the RPC, returns a token
+)
+
+conn.room             # livekit room name
+conn.token            # JWT for the media server
+conn.permissions.can_publish
+
+# now attach the media transport
+room = await conn.connect()      # needs pip install "bale-xyz[voice]"</code></pre>
+
+<ol class="steps">
+<li><strong>RPC:<code> JoinGroupCall</code></strong> — payload <code>{callId, name:{text}}</code>. The response carries <code>groupCall.token</code>, a LiveKit JWT whose claims include <code>room</code>, <code>canPublish</code>, <code>canSubscribe</code> and <code>sub</code> (your user id).</li>
+<li><strong>Resolve the media server:</strong> <code>GetWssURL</code> with the call id returns the node URL, e.g. <code>wss://meet-gwbm5.ble.ir</code>.</li>
+<li><strong>WebRTC</strong> — connect to <code>wss://&lt;node&gt;/rtc/v1?access_token=…&amp;join_request=…</code>, negotiate SDP, exchange ICE.</li>
+</ol>
+
+<h2 id="private">Private one-to-one calls</h2>
+
+<pre><code>await client.start_call("555|1", voice=True)     # ringing
+await client.receive_call(call_id)               # mark as ringing on your side
+await client.accept_call(call_id)                # answer
+await client.discard_call(call_id)               # hang up</code></pre>
+
+<h2 id="moderation">Moderate a live room</h2>
+
+<pre><code>await client.mute_participant(call_id, "111|1", muted=True)
+await client.remove_from_call(call_id, identity="spammer", block=True)
+await client.raise_hand(call_id, "identity-42")
+await client.lower_hand(call_id, "identity-42")
+await client.send_call_reaction(call_id, "❤️")
+await client.update_call_layout(call_id, "grid")
+
+# approval flow for locked rooms
+await client.ask_to_join_call(call_id, name="Bob")
+await client.answer_join_request(call_id, requester="req-7", allow=True)</code></pre>
+
+<h2 id="record">Record, stream, inspect</h2>
+
+<pre><code>await client.start_call_recording(call_id, quality="high")
+await client.stop_call_recording(call_id)
+
+key = await client.start_call_stream("555|1", rtmp_server="rtmp://live/…")
+await client.delete_call_stream("555|1")
+
+await client.get_call("987654321|2")     # active call for a chat, or None
+await client.get_ongoing_calls()         # every live call on the account
+await client.get_call_logs(limit=20)
+await client.delete_call_logs([call_id])
+await client.get_call_state(call_id)
+await client.submit_call_feedback(call_id, rate=5, opinion="clear audio")</code></pre>
+
+<h2 id="links">Call links</h2>
+
+<pre><code>link = await client.generate_call_link(call_id, public=True, title="Standup")
+await client.set_call_link_title(call_id, "Renamed", link=link["link"])
+details = await client.get_call_link_details(link["link"])</code></pre>
+
+<div class="warn">
+  <strong>A rough edge worth knowing.</strong>
+  <p>
+    <code>GenerateCallLink</code> takes <code>callId</code> as a bare int64, but
+    <code>SetLinkTitle</code> expects <code>callId: {value: …}</code>. This
+    asymmetry is in the protocol, not a bug in the library — both are handled,
+    and <code>tests/test_meet_capture.py</code> pins the difference.
+  </p>
+</div>
+
+<h2 id="coverage">Coverage table</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>RPC</th><th>Client method</th><th>HAR-verified</th></tr></thead>
+<tbody>
+<tr><td><code>StartGroupCall</code></td><td><code>create_conference</code></td><td>schema</td></tr>
+<tr><td><code>GenerateCallLink</code></td><td><code>create_meet_link</code></td><td><span class="badge ok">bytes</span></td></tr>
+<tr><td><code>SetLinkTitle</code></td><td><code>set_call_link_title</code></td><td>schema</td></tr>
+<tr><td><code>GetWssURL</code></td><td><code>join_conference</code></td><td><span class="badge ok">bytes</span></td></tr>
+<tr><td><code>JoinGroupCall</code></td><td><code>join_conference</code></td><td><span class="badge ok">bytes</span></td></tr>
+<tr><td><code>GetOngoingCalls</code></td><td><code>get_ongoing_calls</code></td><td>response</td></tr>
+<tr><td><code>GetCallLogs</code></td><td><code>get_call_logs</code></td><td>response</td></tr>
+<tr><td colspan="3"><em>… the remaining 23 are wrapped and listed by <code>bale-xyz methods -s bale.meet.v1.Meet</code></em></td></tr>
+</tbody>
+</table>
+</div>
+
+<p><a href="har-verification.html">How the bytes were verified →</a></p>
+
+<h2 id="escape">Escape hatch</h2>
+
+<pre><code>await client.call("bale.meet.v1.Meet", "GetCallState", {"callId": 123})</code></pre>
+
+<div class="pager"><a class="prev" href="chats.html"><span>Previous</span><small>Chats, groups, users</small></a><a class="next" href="bots.html"><span>Next</span><small>Bot API</small></a></div>
+<div class="pagefoot">
+  <span>bale xyz 1.0.0 · MIT licensed · unofficial client</span>
+  <span>© <span data-year>2026</span> bale xyz contributors</span>
+</div>
+</div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

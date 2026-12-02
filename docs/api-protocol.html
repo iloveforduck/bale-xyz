@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocol index · bale xyz</title>
+<meta name="description" content="How the 683 request and response types are built at import time from index.json.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Protocol index · bale xyz">
+<meta property="og:description" content="How the 683 request and response types are built at import time from index.json.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3Eb%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-menu-toggle aria-label="Toggle navigation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="logo" href="index.html">
+    <span class="logo-mark">b</span>
+    bale xyz <small>docs</small>
+  </a>
+  <div class="topbar-spacer"></div>
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" placeholder="Search docs…  /" data-search-input autocomplete="off" spellcheck="false" aria-label="Search documentation">
+    <div class="search-results" data-search-results role="listbox"></div>
+  </div>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+  <a class="icon-btn" href="https://github.com/iliasync/bale-xyz" aria-label="GitHub repository" title="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+  </a>
+</header>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<nav class="nav">
+<div class="nav-group">
+<div class="nav-title">Getting started</div>
+<a href="index.html">Overview</a>
+<a href="install.html">Installation</a>
+<a href="quickstart.html">Quick start</a>
+<a href="auth.html">Authentication</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Guides</div>
+<a href="messaging.html">Messages &amp; media</a>
+<a href="chats.html">Chats, groups, users</a>
+<a href="conferences.html">Conferences &amp; Meet</a>
+<a href="bots.html">Bot API</a>
+<a href="events.html">Events &amp; dispatcher</a>
+<a href="fsm.html">FSM &amp; state machines</a>
+<a href="raw-rpc.html">Raw RPC escape hatch</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Reference</div>
+<a href="api-client.html">Client reference</a>
+<a href="api-types.html">Types &amp; models</a>
+<a href="api-protocol.html" class="active">Protocol index</a>
+<a href="enums.html">Enums &amp; errors</a>
+<a href="cli.html">Command line</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Under the hood</div>
+<a href="protocol.html">Wire protocol</a>
+<a href="har-verification.html">HAR verification</a>
+<a href="limitations.html">Limitations</a>
+<a href="contributing.html">Contributing</a>
+</div>
+</nav>
+</aside>
+<main>
+<div class="content">
+
+<aside class="toc" aria-label="On this page">
+<div class="toc-title">On this page</div>
+</aside>
+
+<h1>Protocol index</h1>
+<p class="lead">
+  The heart of the library: 683 request types and 683 response types built at
+  import time from a single JSON description. No <code>protoc</code>, no
+  generated Python checked into the repo.
+</p>
+
+<h2 id="shape">What the index contains</h2>
+
+<pre><code>{
+  "release": "web@5.5.1+169491",
+  "services": {
+    "bale.meet.v1.Meet": {
+      "StartGroupCall": {
+        "req": "m77108_local_3a9",
+        "res": "m77108_local_3aP",
+        "fields": [ ... ]
+      }
+    }
+  },
+  "codecs": { ... 1960 wire definitions ... },
+  "aliases": { ... },
+  "scalars": { ... }
+}</code></pre>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Key</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>release</code></td><td>Web build the description came from</td></tr>
+<tr><td><code>services</code></td><td>52 services → method → request/response type ids</td></tr>
+<tr><td><code>codecs</code></td><td>1,960 message definitions with field numbers and types</td></tr>
+<tr><td><code>aliases</code></td><td>Alternative service names seen in different bundles</td></tr>
+<tr><td><code>scalars</code></td><td>Primitive type metadata</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="builder">How a type gets built</h2>
+
+<ol class="steps">
+<li><strong>Topological sort.</strong> The module dependency graph is a DAG (proved with an SCC check — no cycles). Types are registered in dependency order.</li>
+<li><strong>Register once.</strong> <code>AddSerializedFile</code> silently <em>ignores</em> a second file with the same name. Early builds stalled at depth 3 because of this; ordering fixed it.</li>
+<li><strong>Resolve references.</strong> Each field points at another generated type, so nested messages are real messages, not raw bytes.</li>
+</ol>
+
+<div class="success">
+  <strong>Result.</strong>
+  <p>
+    5,520 typed fields, 1,960 codecs, and all 683 request/response pairs built in
+    about <strong>0.08 s</strong>. Only 30 fields remain as raw
+    <code>bytes</code> — and those really are <code>bytes</code> in the protocol.
+  </p>
+</div>
+
+<h2 id="inspect">Inspecting the index</h2>
+
+<pre><code>from balexyz import dynamic
+
+level = dynamic.INDEX
+
+len(level.services)             # 52
+len(level.all_methods())        # 683
+
+level.method_names("bale.meet.v1.Meet")     # 30 names, sorted
+level.search("story")                       # [(service, method), ...]
+level.canonical("Meet")                     # alias resolution</code></pre>
+
+<h2 id="types">Getting message classes</h2>
+
+<pre><code>Request = dynamic.request_type("bale.meet.v1.Meet", "StartGroupCall")
+Response = dynamic.response_type("bale.meet.v1.Meet", "StartGroupCall")
+
+for field in Request.DESCRIPTOR.fields:
+    print(field.number, field.name, field.type)
+
+req = Request()
+req.video = False
+req.mode = 2
+print(req.SerializeToString().hex())</code></pre>
+
+<h2 id="describe">Signatures</h2>
+
+<pre><code>print(dynamic.describe("bale.meet.v1.Meet", "StartGroupCall"))</code></pre>
+
+<pre><code>bale.meet.v1.Meet.StartGroupCall(peer: message, randomId: int64, video: bool,
+  mode: int32, invitees: list[message])
+  -> {groupCall: message, seq: int32}</code></pre>
+
+<h2 id="naming">The camelCase story</h2>
+
+<div class="warn">
+  <strong>Field names in the descriptor are camelCase.</strong>
+  <p>
+    They come from the webpack AST, so <code>groupCall</code>, not
+    <code>group_call</code>. Everything crossing into Python is normalised: the
+    dicts you get from <code>to_dict()</code>, <code>invoke()</code> and every
+    high-level method use snake_case at <em>all</em> nesting levels. When you
+    build a payload you may use either spelling — <code>_fill</code> tries both.
+  </p>
+</div>
+
+<pre><code>m = dynamic.response_type("bale.meet.v1.Meet", "GenerateCallLink")()
+from balexyz.dynamic import _fill
+_fill(m, {"group_call": {"id": 1, "link": "x"}, "link_expiration_period": 10800})
+
+dynamic.to_dict(m)
+# {"group_call": {"id": 1, "link": "x"}, "link_expiration_period": 10800}</code></pre>
+
+<h2 id="rebuild">Rebuilding the index</h2>
+
+<p>When Bale ships a new web build:</p>
+
+<pre><code>python scripts/build_protocol_index.py</code></pre>
+
+<p>
+  The script reads <code>src/balexyz/proto/protocol.json</code> (the upstream
+  description) and emits <code>index.json</code> plus the compact proto modules.
+  Then verify nothing regressed:
+</p>
+
+<pre><code>python -m pytest tests/ -q
+bale-xyz info</code></pre>
+
+<div class="note">
+  <strong>Why pin the version at all?</strong>
+  <p>
+    A protocol index that silently drifts produces wrong field numbers, which
+    corrupts binary payloads in ways that look like server bugs. Pinning means a
+    mismatch fails loudly — as an <code>UNIMPLEMENTED</code> RPC.
+  </p>
+</div>
+
+<div class="pager"><a class="prev" href="api-types.html"><span>Previous</span><small>Types &amp; models</small></a><a class="next" href="enums.html"><span>Next</span><small>Enums &amp; errors</small></a></div>
+<div class="pagefoot">
+  <span>bale xyz 1.0.0 · MIT licensed · unofficial client</span>
+  <span>© <span data-year>2026</span> bale xyz contributors</span>
+</div>
+</div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

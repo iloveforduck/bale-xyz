@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raw RPC escape hatch · bale xyz</title>
+<meta name="description" content="Reach all 683 RPCs through client.call, with typed encoding and parsed responses.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Raw RPC escape hatch · bale xyz">
+<meta property="og:description" content="Reach all 683 RPCs through client.call, with typed encoding and parsed responses.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3Eb%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-menu-toggle aria-label="Toggle navigation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="logo" href="index.html">
+    <span class="logo-mark">b</span>
+    bale xyz <small>docs</small>
+  </a>
+  <div class="topbar-spacer"></div>
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" placeholder="Search docs…  /" data-search-input autocomplete="off" spellcheck="false" aria-label="Search documentation">
+    <div class="search-results" data-search-results role="listbox"></div>
+  </div>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+  <a class="icon-btn" href="https://github.com/iliasync/bale-xyz" aria-label="GitHub repository" title="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+  </a>
+</header>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<nav class="nav">
+<div class="nav-group">
+<div class="nav-title">Getting started</div>
+<a href="index.html">Overview</a>
+<a href="install.html">Installation</a>
+<a href="quickstart.html">Quick start</a>
+<a href="auth.html">Authentication</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Guides</div>
+<a href="messaging.html">Messages &amp; media</a>
+<a href="chats.html">Chats, groups, users</a>
+<a href="conferences.html">Conferences &amp; Meet</a>
+<a href="bots.html">Bot API</a>
+<a href="events.html">Events &amp; dispatcher</a>
+<a href="fsm.html">FSM &amp; state machines</a>
+<a href="raw-rpc.html" class="active">Raw RPC escape hatch</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Reference</div>
+<a href="api-client.html">Client reference</a>
+<a href="api-types.html">Types &amp; models</a>
+<a href="api-protocol.html">Protocol index</a>
+<a href="enums.html">Enums &amp; errors</a>
+<a href="cli.html">Command line</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Under the hood</div>
+<a href="protocol.html">Wire protocol</a>
+<a href="har-verification.html">HAR verification</a>
+<a href="limitations.html">Limitations</a>
+<a href="contributing.html">Contributing</a>
+</div>
+</nav>
+</aside>
+<main>
+<div class="content">
+
+<aside class="toc" aria-label="On this page">
+<div class="toc-title">On this page</div>
+</aside>
+
+<h1>Raw RPC escape hatch</h1>
+<p class="lead">
+  <strong>83</strong> methods have convenience wrappers. The other
+  <strong>600</strong> are reachable through one function that still gives you
+  typed encoding and a parsed response.
+</p>
+
+<h2 id="call">The one function you need</h2>
+
+<div class="api">
+  <div class="api-head"><span class="kw">async</span> <span class="name">call</span>(service, method, payload=None) → protobuf message</div>
+  <div class="api-body">
+    <p>
+      Looks up the request type, fills it from your dict, sends it over the
+      multiplexed WebSocket, then parses the response into the response type.
+    </p>
+    <pre><code>result = await client.call(
+    "bale.poll.v1.Poll",
+    "GetPollResults",
+    {"pollId": 123},
+)
+
+print(result.describe())
+print(dynamic.to_dict(result))</code></pre>
+  </div>
+</div>
+
+<h2 id="discover">Finding the method you need</h2>
+
+<pre><code># every pair, 683 of them
+for pair in client.methods()[:5]:
+    print(pair)
+
+# substring search
+print(client.find("poll"))
+print(client.find("story"))
+
+# the full signature
+print(client.describe("bale.poll.v1.Poll", "CreatePoll"))</code></pre>
+
+<p>Or from the shell, without Python:</p>
+
+<pre><code>bale-xyz search poll
+bale-xyz methods -s bale.poll.v1.Poll
+bale-xyz describe bale.story.v1.Story CreateStory</code></pre>
+
+<h2 id="api-object">Typed proxies</h2>
+
+<p><code>client.api</code> is a helper that returns a service proxy for a dotted name, so you get attribute access and editor completion instead of string pairs:</p>
+
+<pre><code>polls = client.api("bale.poll.v1.Poll")
+
+print(polls.GetPollResults)                 # the proxy is introspectable
+result = await polls.GetPollResults({"pollId": 123})</code></pre>
+
+<p>The proxy resolves names case-insensitively, so <code>getpollresults</code> also works. Snake_case is <em>not</em> translated — use the exact CamelCase spelling for clarity:</p>
+
+<pre><code>await client.api("bale.users.v1.Users").GetMe({})</code></pre>
+
+<h2 id="invoke">Raw dicts instead of messages</h2>
+
+<pre><code>data = await client.invoke("bale.users.v1.Users", "GetMe", {})
+print(data["users"][0]["id"])      # plain snake_case dict</code></pre>
+
+<h2 id="streaming">Streaming</h2>
+
+<pre><code>async for chunk in client.rpc_stream("bale.messaging.v2.Messaging", "SomeStreaming", {}):
+    print(chunk)</code></pre>
+
+<h2 id="encoding">Manual encoding</h2>
+
+<p>
+  Sometimes you want the bytes without a connection — for tests, for
+  comparison against a capture, or to build a fixture:
+</p>
+
+<pre><code>from balexyz import dynamic
+
+raw = dynamic.encode("bale.meet.v1.Meet", "GenerateCallLink", {"isPublic": True})
+print(raw.hex())          # 0801
+
+back = dynamic.decode("bale.meet.v1.Meet", "GenerateCallLink", bytes.fromhex("0801"))
+print(dynamic.to_dict(back))   # {"is_public": True}</code></pre>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Helper</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>dynamic.encode(service, method, dict)</code></td><td>Request message → bytes</td></tr>
+<tr><td><code>dynamic.decode(service, method, bytes)</code></td><td>Bytes → request message</td></tr>
+<tr><td><code>dynamic.request_type(service, method)</code></td><td>The generated message class</td></tr>
+<tr><td><code>dynamic.response_type(service, method)</code></td><td>Same for the response</td></tr>
+<tr><td><code>dynamic.describe(service, method)</code></td><td>Human-readable signature</td></tr>
+<tr><td><code>dynamic.to_dict(message)</code></td><td>Message → snake_case dict</td></tr>
+<tr><td><code>dynamic.named_type("request.Metadata")</code></td><td>Envelope types by name</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="errors">Handling RPC errors</h2>
+
+<pre><code>from balexyz import RpcError, FloodWait
+
+try:
+    await client.call("bale.groups.v1.Groups", "GetGroup", {"groupId": 1})
+except FloodWait as exc:
+    await asyncio.sleep(exc.seconds)
+except RpcError as exc:
+    print(exc.code, exc.message, exc.reason)</code></pre>
+
+<h2 id="credentials">Server-fetched values</h2>
+
+<p>
+  Some payloads need an <code>access_hash</code> or <code>fileId</code> that only
+  the server knows. Fetch the entity first, then reuse its fields:
+</p>
+
+<pre><code>chat = await client.get_group_info("987654321|2")
+peer = {"id": chat["group"]["id"], "type": 2,
+        "accessHash": chat["group"].get("accessHash", 0)}</code></pre>
+
+<div class="pager"><a class="prev" href="fsm.html"><span>Previous</span><small>FSM &amp; state machines</small></a><a class="next" href="api-client.html"><span>Next</span><small>Client reference</small></a></div>
+<div class="pagefoot">
+  <span>bale xyz 1.0.0 · MIT licensed · unofficial client</span>
+  <span>© <span data-year>2026</span> bale xyz contributors</span>
+</div>
+</div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

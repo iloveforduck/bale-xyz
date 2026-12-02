@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messages &amp; media · bale xyz</title>
+<meta name="description" content="Send, reply, edit, forward, react, upload files and send photos, video, voice notes and documents.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Messages &amp; media · bale xyz">
+<meta property="og:description" content="Send, reply, edit, forward, react, upload files and send photos, video, voice notes and documents.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3Eb%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-menu-toggle aria-label="Toggle navigation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="logo" href="index.html">
+    <span class="logo-mark">b</span>
+    bale xyz <small>docs</small>
+  </a>
+  <div class="topbar-spacer"></div>
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" placeholder="Search docs…  /" data-search-input autocomplete="off" spellcheck="false" aria-label="Search documentation">
+    <div class="search-results" data-search-results role="listbox"></div>
+  </div>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+  <a class="icon-btn" href="https://github.com/iliasync/bale-xyz" aria-label="GitHub repository" title="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+  </a>
+</header>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<nav class="nav">
+<div class="nav-group">
+<div class="nav-title">Getting started</div>
+<a href="index.html">Overview</a>
+<a href="install.html">Installation</a>
+<a href="quickstart.html">Quick start</a>
+<a href="auth.html">Authentication</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Guides</div>
+<a href="messaging.html" class="active">Messages &amp; media</a>
+<a href="chats.html">Chats, groups, users</a>
+<a href="conferences.html">Conferences &amp; Meet</a>
+<a href="bots.html">Bot API</a>
+<a href="events.html">Events &amp; dispatcher</a>
+<a href="fsm.html">FSM &amp; state machines</a>
+<a href="raw-rpc.html">Raw RPC escape hatch</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Reference</div>
+<a href="api-client.html">Client reference</a>
+<a href="api-types.html">Types &amp; models</a>
+<a href="api-protocol.html">Protocol index</a>
+<a href="enums.html">Enums &amp; errors</a>
+<a href="cli.html">Command line</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Under the hood</div>
+<a href="protocol.html">Wire protocol</a>
+<a href="har-verification.html">HAR verification</a>
+<a href="limitations.html">Limitations</a>
+<a href="contributing.html">Contributing</a>
+</div>
+</nav>
+</aside>
+<main>
+<div class="content">
+
+<aside class="toc" aria-label="On this page">
+<div class="toc-title">On this page</div>
+</aside>
+
+<h1>Messages &amp; media</h1>
+<p class="lead">
+  Send, reply, edit, forward, react and upload. Every method works with a peer
+  string, a bare id, or a resolved <code>@username</code>.
+</p>
+
+<h2 id="peers">Peer addressing</h2>
+
+<p>Bale identifies a conversation by <code>(id, type)</code>. Three textual forms are accepted everywhere:</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Form</th><th>Example</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>"id|type"</code></td><td><code>"987654321|2"</code></td><td>Canonical wire form</td></tr>
+<tr><td>bare id</td><td><code>987654321</code></td><td>Assumed to be a user</td></tr>
+<tr><td>username</td><td><code>"@bale_team"</code></td><td>Resolved lazily</td></tr>
+<tr><td><code>"me"</code></td><td><code>"me"</code></td><td>Your own saved messages</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Type</th><th>Constant</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>Peer.user</code></td><td>Private chat</td></tr>
+<tr><td>2</td><td><code>Peer.group</code></td><td>Legacy group</td></tr>
+<tr><td>3</td><td><code>Peer.channel</code></td><td>Broadcast channel</td></tr>
+<tr><td>4</td><td><code>Peer.bot</code></td><td>Bot account</td></tr>
+<tr><td>5</td><td><code>Peer.supergroup</code></td><td>Modern supergroup</td></tr>
+<tr><td>6</td><td><code>Peer.thread</code></td><td>Forum thread</td></tr>
+</tbody>
+</table>
+</div>
+
+<pre><code>from balexyz import Peer
+
+Peer.parse("987654321|2").to_dict()    # {"id": 987654321, "type": 2}
+Peer.parse(987654321).to_dict()        # {"id": 987654321, "type": 1}
+str(Peer.parse("@bale_team"))          # "@bale_team"</code></pre>
+
+<h2 id="send">Sending text</h2>
+
+<pre><code># plain
+await client.send_message("987654321|1", "hello")
+
+# reply to a specific message
+await client.send_message("987654321|1", "see above", reply_to=12345)
+
+# no notification sound
+await client.send_message("987654321|1", "deploy finished", silent=True)</code></pre>
+
+<p>Signature:</p>
+
+<div class="api">
+  <div class="api-head"><span class="kw">async</span> <span class="name">send_message</span>(chat_id, text, *, reply_to=None, silent=False, edit=False)</div>
+  <div class="api-body">
+    <dl>
+      <dt>chat_id</dt><dd>Peer string, bare id or <code>@username</code></dd>
+      <dt>text</dt><dd>Plain text; markup is not parsed by the server</dd>
+      <dt>reply_to</dt><dd>Message id to quote</dd>
+      <dt>silent</dt><dd>Suppress the push notification</dd>
+      <dt>edit</dt><dd>Route to <code>EditMessage</code> instead of <code>SendMessage</code></dd>
+      <dt>returns</dt><dd>The raw response message (<code>bale.messaging.v2</code>)</dd>
+    </dl>
+  </div>
+</div>
+
+<h2 id="edit-delete">Edit and delete</h2>
+
+<pre><code>await client.edit_message("987654321|1", message_id=12345, text="corrected")
+
+# revoke=True deletes for everyone; False only for your own view
+await client.delete_messages("987654321|1", [12345, 12346], revoke=True)</code></pre>
+
+<p>On a <code>Message</code> object the same thing is shorter:</p>
+
+<pre><code>await message.edit_text("new body")
+await message.delete()
+await message.seen()          # mark the chat as read</code></pre>
+
+<h2 id="upload">Files and media</h2>
+
+<p>
+  Bale has no single "send file" RPC. The browser reserves an upload slot, pushes
+  the bytes to a Nasim URL, then sends a message that references the file id.
+  bale xyz exposes all three layers, plus one-call shortcuts.
+</p>
+
+<h3 id="upload-three-steps">The three layers</h3>
+
+<div class="api">
+  <div class="api-head"><span class="kw">async</span> <span class="name">upload_file</span>(path=None, *, data=None, name=None, mime_type="application/octet-stream", chat_id=None, kind="document", put=True)</div>
+  <div class="api-body">
+    <p>Reserve a slot (<code>GetNasimFileUploadUrl</code>), then <code>PUT</code> the bytes to the returned URL. Returns a reference you can reuse.</p>
+    <pre><code>info = await client.upload_file("report.pdf", mime_type="application/pdf")
+
+info["file_id"]      # 99887766
+info["url"]          # https://nasim.ble.ir/put/...
+info["duplicate"]    # True → Bale already had these bytes; no PUT was made
+info["size"]         # 184320
+info["crc"]          # zlib.crc32 of the payload</code></pre>
+    <p>Pass <code>put=False</code> to stop after the slot is reserved and stream the bytes yourself.</p>
+  </div>
+</div>
+
+<div class="api">
+  <div class="api-head"><span class="kw">async</span> <span class="name">send_file</span>(chat_id, path=None, *, data=None, name=None, mime_type="…", caption=None, kind="document", width=0, height=0, duration=0, reply_to=None, silent=False)</div>
+  <div class="api-body">
+    <p>Upload and send in one call. Use this when you do not want to manage the reference.</p>
+    <pre><code>await client.send_file("987654321|1", "report.pdf",
+                       caption="Q4 numbers", mime_type="application/pdf")</code></pre>
+  </div>
+</div>
+
+<div class="api">
+  <div class="api-head"><span class="kw">async</span> <span class="name">download_file</span>(file_id, *, ciphertext=False) → bytes</div>
+  <div class="api-body">
+    <p>Resolve the id to a CDN URL (<code>GetNasimFileUrl</code>) and download it. Use <code>get_file_url()</code> if you only want the link.</p>
+  </div>
+</div>
+
+<h3 id="media-shortcuts">Media shortcuts</h3>
+
+<p>
+  These set the right MIME type and the <code>ext</code> variant, so the
+  recipient sees a photo bubble instead of a paperclip:
+</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Method</th><th>MIME</th><th><code>ext</code> variant</th><th>Extra metadata</th></tr></thead>
+<tbody>
+<tr><td><code>send_photo</code></td><td><code>image/jpeg</code></td><td><code>documentExPhoto</code></td><td><code>width</code>, <code>height</code></td></tr>
+<tr><td><code>send_video</code></td><td><code>video/mp4</code></td><td><code>documentExVideo</code></td><td><code>width</code>, <code>height</code>, <code>duration</code></td></tr>
+<tr><td><code>send_voice</code></td><td><code>audio/ogg</code></td><td><code>documentExVoice</code></td><td><code>duration</code></td></tr>
+<tr><td><code>send_audio</code></td><td><code>audio/mpeg</code></td><td><code>documentExAudio</code></td><td><code>duration</code></td></tr>
+<tr><td><code>send_document</code></td><td>yours</td><td>none</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+
+<pre><code>await client.send_photo("987654321|1", "cat.jpg", caption="look", width=1280, height=960)
+await client.send_voice("987654321|1", "note.ogg", duration=12)
+await client.send_document("987654321|1", "invoice.pdf", name="invoice.pdf",
+                           mime_type="application/pdf")</code></pre>
+
+<div class="warn">
+  <strong>Why dimensions are not optional in spirit.</strong>
+  <p>
+    Protobuf 3 does not serialise a sub-message whose fields are all default, so
+    an empty <code>ext</code> variant would vanish on the wire and the file
+    would render as a plain document. Pass real <code>width</code>/<code>height</code>
+    for images and <code>duration</code> for audio and video; if you omit them
+    the library substitutes a harmless <code>1</code> so the variant survives.
+  </p>
+</div>
+
+<h3 id="upload-quota">Quota</h3>
+
+<pre><code>limits = await client.get_upload_limits()
+print(limits["upload_limit_bytes"], limits["permanent_max_bytes"])</code></pre>
+
+<h3 id="encoding-note">What the payload actually looks like</h3>
+
+<p>
+  <code>documentMessage</code> has no wrappers on the id fields — this is the
+  single most common source of broken uploads in other libraries:
+</p>
+
+<pre><code>{
+  "documentMessage": {
+    "fileId":     99887766,          # int64, NOT {"value": ...}
+    "accessHash": 0,                 # int64, NOT {"value": ...}
+    "fileSize":   184320,            # int32
+    "name":       "report.pdf",
+    "mimeType":   "application/pdf",
+    "caption":    {"text": "Q4"},    # singular, not "captions"
+    "ext":        {"documentExPhoto": {"w": 1280, "h": 960}}
+  }
+}</code></pre>
+
+<p>
+  Pinned by <code>tests/test_media.py</code>, which encodes and decodes the real
+  descriptor rather than trusting a dict literal.
+</p>
+
+<h2 id="message-object">The <code>Message</code> object</h2>
+
+<p>Incoming messages arrive wrapped in a <code>Message</code> with 57 public members. The useful ones:</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Member</th><th>Returns</th></tr></thead>
+<tbody>
+<tr><td><code>message.text</code></td><td>The plain text, or empty for media-only messages</td></tr>
+<tr><td><code>message.id</code> / <code>message_id</code></td><td>The message id</td></tr>
+<tr><td><code>message.sender_id</code></td><td>Author peer id</td></tr>
+<tr><td><code>message.chat_id</code></td><td>Conversation peer id</td></tr>
+<tr><td><code>message.is_outgoing</code></td><td>Sent by you</td></tr>
+<tr><td><code>message.is_reply</code></td><td>Quotes another message</td></tr>
+<tr><td><code>message.photo</code> / <code>document</code> / <code>video</code> / <code>voice</code> / <code>audio</code></td><td>Media accessors, or <code>None</code></td></tr>
+<tr><td><code>message.buttons</code></td><td>Inline keyboard rows</td></tr>
+<tr><td><code>message.command</code> / <code>command_args</code></td><td><code>"/start"</code> and the trailing arguments</td></tr>
+<tr><td><code>message.content</code></td><td>The decoded structured body</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Actions:</p>
+
+<pre><code>await message.reply("got it")
+await message.answer("also works")          # alias for reply
+await message.forward("555|1")
+await message.copy("555|1")
+await message.react("❤️")
+await message.remove_reaction()
+await message.pin()                          # pin in the chat
+await message.download("/tmp/photo.jpg")</code></pre>
+
+<h2 id="chat-helper">The <code>Chat</code> object</h2>
+
+<pre><code>chat = await client.get_chat("987654321|2")
+
+chat.title            # group name
+chat.is_group         # True
+await chat.send("hello everyone")
+await chat.send_action("typing")
+history = await chat.load_history(limit=50)</code></pre>
+
+<h2 id="history">History and search</h2>
+
+<pre><code>page = await client.get_history("987654321|2", limit=50)
+for msg in page.get("messages", []):
+    print(msg["id"], msg.get("text", "")[:40])
+
+# paginate backwards
+older = await client.get_history("987654321|2", limit=50, before=min_id)
+
+await client.search_messages("987654321|2", "invoice", limit=20)
+await client.search_users("sara", limit=10)</code></pre>
+
+<h2 id="typing">Typing indicator</h2>
+
+<pre><code>await client.send_typing("987654321|1")              # "typing"
+await client.send_typing("987654321|1", "uploading")  # other actions</code></pre>
+
+<div class="pager"><a class="prev" href="auth.html"><span>Previous</span><small>Authentication</small></a><a class="next" href="chats.html"><span>Next</span><small>Chats, groups, users</small></a></div>
+<div class="pagefoot">
+  <span>bale xyz 1.0.0 · MIT licensed · unofficial client</span>
+  <span>© <span data-year>2026</span> bale xyz contributors</span>
+</div>
+</div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

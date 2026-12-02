@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation · bale xyz</title>
+<meta name="description" content="Install bale-xyz with pip, from source, from a zip, or from git. Requirements and troubleshooting.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Installation · bale xyz">
+<meta property="og:description" content="Install bale-xyz with pip, from source, from a zip, or from git. Requirements and troubleshooting.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3Eb%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" data-menu-toggle aria-label="Toggle navigation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="logo" href="index.html">
+    <span class="logo-mark">b</span>
+    bale xyz <small>docs</small>
+  </a>
+  <div class="topbar-spacer"></div>
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" placeholder="Search docs…  /" data-search-input autocomplete="off" spellcheck="false" aria-label="Search documentation">
+    <div class="search-results" data-search-results role="listbox"></div>
+  </div>
+  <button class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+  <a class="icon-btn" href="https://github.com/iliasync/bale-xyz" aria-label="GitHub repository" title="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+  </a>
+</header>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+<nav class="nav">
+<div class="nav-group">
+<div class="nav-title">Getting started</div>
+<a href="index.html">Overview</a>
+<a href="install.html" class="active">Installation</a>
+<a href="quickstart.html">Quick start</a>
+<a href="auth.html">Authentication</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Guides</div>
+<a href="messaging.html">Messages &amp; media</a>
+<a href="chats.html">Chats, groups, users</a>
+<a href="conferences.html">Conferences &amp; Meet</a>
+<a href="bots.html">Bot API</a>
+<a href="events.html">Events &amp; dispatcher</a>
+<a href="fsm.html">FSM &amp; state machines</a>
+<a href="raw-rpc.html">Raw RPC escape hatch</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Reference</div>
+<a href="api-client.html">Client reference</a>
+<a href="api-types.html">Types &amp; models</a>
+<a href="api-protocol.html">Protocol index</a>
+<a href="enums.html">Enums &amp; errors</a>
+<a href="cli.html">Command line</a>
+</div>
+<div class="nav-group">
+<div class="nav-title">Under the hood</div>
+<a href="protocol.html">Wire protocol</a>
+<a href="har-verification.html">HAR verification</a>
+<a href="limitations.html">Limitations</a>
+<a href="contributing.html">Contributing</a>
+</div>
+</nav>
+</aside>
+<main>
+<div class="content">
+
+<aside class="toc" aria-label="On this page">
+<div class="toc-title">On this page</div>
+</aside>
+
+<h1>Installation</h1>
+<p class="lead">
+  bale xyz is a pure-Python wheel with three runtime dependencies. No compiler,
+  no protoc, no build step.
+</p>
+
+<h2 id="pip">Install from PyPI</h2>
+
+<pre><code>pip install bale-xyz</code></pre>
+
+<p>
+  For anything that involves actually joining a call room you also want the
+  LiveKit WebRTC stack:
+</p>
+
+<pre><code>pip install "bale-xyz[voice]"</code></pre>
+
+<blockquote>
+  <p>
+    The import name is <code>balexyz</code>, the distribution name is
+    <code>bale-xyz</code>. That split is intentional: PyPI normalises
+    <code>_</code> and <code>-</code> to the same thing, so <code>balexyz</code>
+    would collide with the module name in some toolchains.
+  </p>
+</blockquote>
+
+<h2 id="requirements">Requirements</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Item</th><th>Version</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Python</td><td>3.10, 3.11, 3.12, 3.13</td><td>Uses <code>X | Y</code> unions and <code>match</code>-free modern syntax</td></tr>
+<tr><td><code>protobuf</code></td><td>&gt;= 7.35.1, &lt; 8</td><td>Dynamic message construction</td></tr>
+<tr><td><code>websockets</code></td><td>&gt;= 13.0</td><td>The main RPC link</td></tr>
+<tr><td><code>httpx</code></td><td>&gt;= 0.27</td><td>gRPC-web, Bot API, uploads</td></tr>
+<tr><td><code>livekit</code></td><td>&gt;= 0.17</td><td>Optional — only for joining real call rooms</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="venv">Isolated install (recommended)</h2>
+
+<pre><code>python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install --upgrade pip
+pip install "bale-xyz[voice]"</code></pre>
+
+<h2 id="from-source">Install from the GitHub checkout</h2>
+
+<p>You have three equivalent options once you unpack the zip:</p>
+
+<div class="steps">
+<ol class="steps">
+<li>
+  <p><strong>Straight from the folder</strong> — simplest, and it picks up local edits immediately.</p>
+  <pre><code>cd bale-xyz
+pip install -e ".[voice]"</code></pre>
+  <p>Editable mode writes a <code>.pth</code> link, so <code>import balexyz</code> reads the source tree directly.</p>
+</li>
+<li>
+  <p><strong>From a built wheel</strong> — closest to what PyPI ships.</p>
+  <pre><code>cd bale-xyz
+pip install build
+python -m build --wheel
+pip install dist/bale_xyz-1.0.0-py3-none-any.whl</code></pre>
+</li>
+<li>
+  <p><strong>Directly from the zip file</strong> — pip can install an archive.</p>
+  <pre><code>pip install /path/to/bale-xyz-1.0.0.zip</code></pre>
+  <p>Extras work the same way: <code>pip install "/path/to/bale-xyz-1.0.0.zip[voice]"</code>.</p>
+</li>
+</ol>
+</div>
+
+<h2 id="from-git">Install from a git URL</h2>
+
+<pre><code># latest main
+pip install "git+https://github.com/iliasync/bale-xyz.git"
+
+# pinned tag, with extras
+pip install "bale-xyz[voice] @ git+https://github.com/iliasync/bale-xyz@v1.0.0"</code></pre>
+
+<h2 id="verify">Verify the install</h2>
+
+<p>The library ships a CLI that answers questions about the protocol with no credentials and no network:</p>
+
+<pre><code>bale-xyz info</code></pre>
+
+<pre><code>bale-xyz 1.0.0
+  services        : 52
+  RPC methods     : 683
+  wire codecs     : 1960
+  index release   : web@5.5.1+169491</code></pre>
+
+<p>And from Python:</p>
+
+<pre><code>import balexyz
+
+print(balexyz.__version__)
+print(len(balexyz.dynamic.INDEX.all_methods()), "RPCs")</code></pre>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Symptom</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td><code>ModuleNotFoundError: No module named 'balexyz'</code></td><td>You are probably in a different interpreter. Run <code>python -c "import sys; print(sys.executable)"</code> and install with that exact interpreter.</td></tr>
+<tr><td><code>TypeError: Descriptors cannot be created directly</code></td><td>An old <code>protobuf</code> is shadowing the new one. <code>pip install -U "protobuf>=7.35.1"</code>.</td></tr>
+<tr><td><code>ResolutionImpossible</code> on <code>protobuf</code></td><td>Another package pinned protobuf &lt; 7. Use a separate venv for bale xyz.</td></tr>
+<tr><td>Wheel builds but <code>index.json</code> is missing</td><td>Install from the sdist or repo, not a hand-zipped <code>src/</code> folder — or check <code>pyproject.toml</code> <code>package-data</code>.</td></tr>
+<tr><td><code>ImportError</code> on <code>livekit</code></td><td>Expected: it is an optional extra. <code>pip install "bale-xyz[voice]"</code>.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tip">
+  <strong>The index is version-pinned on purpose.</strong>
+  <p>
+    <code>index.json</code> describes the protocol of web build
+    <code>5.5.1</code>. Bale changes endpoints without notice, so a mismatch
+    shows up as an <code>UNIMPLEMENTED</code> RPC rather than a silent
+    corruption. To regenerate against a newer bundle, see
+    <a href="api-protocol.html#rebuild">Rebuilding the index</a>.
+  </p>
+</div>
+
+<div class="pager"><a class="prev" href="index.html"><span>Previous</span><small>Overview</small></a><a class="next" href="quickstart.html"><span>Next</span><small>Quick start</small></a></div>
+<div class="pagefoot">
+  <span>bale xyz 1.0.0 · MIT licensed · unofficial client</span>
+  <span>© <span data-year>2026</span> bale xyz contributors</span>
+</div>
+</div>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

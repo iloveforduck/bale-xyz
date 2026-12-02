@@ -1,0 +1,17 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include CONTRIBUTING.md
+include pyproject.toml
+
+recursive-include src/balexyz *.py *.pyi
+recursive-include src/balexyz/proto *.json
+include src/balexyz/py.typed
+
+recursive-include docs *.html *.css *.js *.md *.svg *.png *.json
+recursive-include examples *.py
+recursive-include scripts *.py
+recursive-include tests *.py *.json
+recursive-include .github *.yml *.yaml *.md
+
+global-exclude __pycache__ *.py[cod] *.so .DS_Store
