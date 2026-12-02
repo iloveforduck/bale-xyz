@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.0] — 2026-12-02
 
+Published on [PyPI](https://pypi.org/project/bale-xyz/). Install with `pip install bale-xyz` (or `pip install "bale-xyz[voice]"` for calls).
+
 First public release.
 
 ### Added

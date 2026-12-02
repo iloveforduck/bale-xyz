@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/iloveforduck/bale-xyz/actions/workflows/ci.yml/badge.svg)](https://github.com/iloveforduck/bale-xyz/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/docs-live-brightgreen)](https://iloveforduck.github.io/bale-xyz/)
+[![PyPI](https://img.shields.io/pypi/v/bale-xyz?color=blue)](https://pypi.org/project/bale-xyz/)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
